@@ -1,6 +1,6 @@
 # Authoritative entry point for NYPD crash assignment, January 1, 2020 onward.
 # Run from the project root:
-# .venv-1/bin/python DataScienceCapstone/CrashTest.py
+# .venv-1/bin/python DataScienceCapstone/code/CrashTest.py
 # This script never renders a map or reads experimental assignment results.
 from CrashCountProcessing import (
     load_crashes, load_processed_network, assign_crashes, save_production_results

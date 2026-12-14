@@ -1,5 +1,5 @@
 # Identify named corridors within the same filtered LION network used by map.py.
-# Run: .venv-1/bin/python DataScienceCapstone/CreateCorridors.py
+# Run: .venv-1/bin/python DataScienceCapstone/code/CreateCorridors.py
 # This does not change LION, map.py, or crash assignments.
 
 from pathlib import Path

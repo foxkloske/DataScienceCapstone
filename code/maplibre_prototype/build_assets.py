@@ -168,7 +168,7 @@ def main():
     background=background.to_crs(32618)
     background.geometry=background.geometry.simplify(1,preserve_topology=True)
     background=background.to_crs(4326)
-    land=gpd.read_file(PROJECT.parent/'borough_boundaries/nybb.shp').to_crs(32618)
+    land=gpd.read_file(PROJECT.parent.parent/'borough_boundaries/nybb.shp').to_crs(32618)
     west,south,east,north=land.total_bounds
     nav=gpd.GeoSeries([box(west-5000,south-5000,east+5000,north+5000)],crs=land.crs).to_crs(4326).total_bounds.tolist()
     land.geometry=land.geometry.simplify(1,preserve_topology=True)

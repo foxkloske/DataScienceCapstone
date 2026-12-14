@@ -1,5 +1,5 @@
 # Retrieve small location samples for review, without assigning violations.
-# Run from the workspace: .venv-1/bin/python -B DataScienceCapstone/ReviewParkingLocationSamples.py
+# Run from the workspace: .venv-1/bin/python -B DataScienceCapstone/code/ReviewParkingLocationSamples.py
 # Existing saved counts and samples are reused without downloading them again.
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor

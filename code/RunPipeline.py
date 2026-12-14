@@ -1,5 +1,5 @@
 """Rebuild authoritative intersections, crash assignments/counts, and the HTML map.
-Run from the workspace: .venv-1/bin/python DataScienceCapstone/RunPipeline.py
+Run from the workspace: .venv-1/bin/python DataScienceCapstone/code/RunPipeline.py
 The v2 street/corridor framework is a frozen input, never rebuilt or altered here.
 """
 from pathlib import Path

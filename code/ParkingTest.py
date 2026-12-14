@@ -1,6 +1,6 @@
 # Test the NYC parking violations API without downloading the full dataset.
 # Run from the workspace folder:
-# .venv-1/bin/python DataScienceCapstone/ParkingTest.py
+# .venv-1/bin/python DataScienceCapstone/code/ParkingTest.py
 
 # requests sends an HTTP request to NYC Open Data.
 import requests

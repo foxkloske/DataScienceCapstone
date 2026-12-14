@@ -1,6 +1,6 @@
 # Original geographic inputs and bulk tabular data
-/lion/
-/borough_boundaries/
+/code/lion/
+/code/borough_boundaries/
 *.gdb/
 *.gpkg
 *.shp
@@ -14,28 +14,28 @@
 *.csv
 
 # Approved corridor definitions are source configuration, not outputs.
-!/corridors/corridor_lookup.csv
+!/code/corridors/corridor_lookup.csv
 
 # Generated geography, observations, samples, audits, and counts
-/geographic_framework/
-/geographic_framework_ramps_v2/
-/crash_counts/
-/parking_counts/
-/parking_samples/
-/parking_address_experiment/
-/311_cache/
-/311_counts/
-/311_samples/
-/311_complaint_type_counts_2020_present.metadata.json
+/code/geographic_framework/
+/code/geographic_framework_ramps_v2/
+/code/crash_counts/
+/code/parking_counts/
+/code/parking_samples/
+/code/parking_address_experiment/
+/code/311_cache/
+/code/311_counts/
+/code/311_samples/
+/code/311_complaint_type_counts_2020_present.metadata.json
 
 # Generated websites and vector/lookup assets (retain frontend and build scripts)
-/nyc_lion_map.html
-/maplibre_prototype/assets/
+/code/nyc_lion_map.html
+/code/maplibre_prototype/assets/
 *.pmtiles
 *.mbtiles
 
 # Historical archive, caches, and local Python environments
-/archive/
+/code/archive/
 __pycache__/
 *.py[cod]
 .pytest_cache/

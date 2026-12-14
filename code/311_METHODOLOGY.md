@@ -25,7 +25,7 @@ Every stage acts only on previously unassigned observations. Each observation ha
 From the project workspace root:
 
 ```sh
-.venv-1/bin/python DataScienceCapstone/311Processing.py
+.venv-1/bin/python DataScienceCapstone/code/311Processing.py
 ```
 
 The default run processes the original saved sample and writes only `311_counts/sample_validation/`. For a different saved CSV, supply `--input PATH --output DIRECTORY`. It must have the same required fields. No API connection is included.
@@ -33,7 +33,7 @@ The default run processes the original saved sample and writes only `311_counts/
 For the approved sample regression check:
 
 ```sh
-.venv-1/bin/python DataScienceCapstone/311Processing.py --validate-against DataScienceCapstone/311_samples/selected_21_complaint_types/candidate_disambiguation/assignment_audit.csv
+.venv-1/bin/python DataScienceCapstone/code/311Processing.py --validate-against DataScienceCapstone/code/311_samples/selected_21_complaint_types/candidate_disambiguation/assignment_audit.csv
 ```
 
 Validation compares every unique_key, assigned/unassigned outcome, unit type, and exact assigned ID before writing results. The baseline sample and historical results remain unchanged. Outputs include assignment_audit.csv, summary.json, complaint/address/geographic-unit summaries, and unassigned_reasons.csv. Original candidate lists/counts are retained as evidence even when stage 4 resolves them. Use candidate_spatial_distance_m for stage-4 distances and distance_m for stage-3 distances; these are not interchangeable historical fields.
@@ -56,13 +56,13 @@ Expensive source count/maximum aggregates and per-type upper-key lookups were om
 
 ```sh
 # Both steps, using a complete existing cache without requesting it again:
-.venv-1/bin/python DataScienceCapstone/311Processing.py full
+.venv-1/bin/python DataScienceCapstone/code/311Processing.py full
 
 # Retrieve/resume only:
-.venv-1/bin/python DataScienceCapstone/311Processing.py download
+.venv-1/bin/python DataScienceCapstone/code/311Processing.py download
 
 # Reassign entirely offline, without any API requests:
-.venv-1/bin/python DataScienceCapstone/311Processing.py assign
+.venv-1/bin/python DataScienceCapstone/code/311Processing.py assign
 ```
 
 The cache is `311_cache/erm2-nwe9_2020_present.sqlite`. Each unique_key is a primary key; raw selected observations are retained as JSON, with metadata, a source upper key and per-range cursors, local complaint counts, duplicate-key accounting, and completion status. Each page and its cursor are committed atomically, allowing interruption/resumption without re-downloading committed pages. Assignment refuses incomplete caches. A completed cache is reused without API calls. To retrieve a later separate date window, specify `--start-date`, optional exclusive `--end-date`, and a distinct `--cache`; unique keys and retained created_date make future incremental merging possible, but automatic change detection/merging is not implemented. Reopening a complete cache does not refresh it or retrieve later arrivals.

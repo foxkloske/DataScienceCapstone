@@ -7,7 +7,7 @@ This separate prototype reads existing production geography/counts and preserves
 In the terminal at `/Users/foxkloske/Desktop/DataScienceFolder`, run:
 
 ```sh
-.venv-1/bin/python DataScienceCapstone/maplibre_prototype/serve.py
+.venv-1/bin/python DataScienceCapstone/code/maplibre_prototype/serve.py
 ```
 
 Open **http://127.0.0.1:8000/** in Chrome, Edge, Firefox or Safari with WebGL enabled. The server may already be running from setup; in that case open the URL directly. Stop a terminal-launched server with Ctrl+C. If port 8000 is occupied, append `--port 8001` and open http://127.0.0.1:8001/ instead.
@@ -19,7 +19,7 @@ Do not double-click index.html or substitute an HTTP server without Range suppor
 - The same 142,705 retained roadway geometry pieces, including independent ramps and all 54 corridors.
 - The same 42,891 physical intersections.
 - The same 37,050 non-overlapping LION background features, using the recovered `LION - Generic.lyr` query, approved FeatureTyp whitelist, faux exclusion and analytical SegmentID membership exclusion.
-- The five shoreline-clipped borough polygons from `../../borough_boundaries/nybb.shp`.
+- The five shoreline-clipped borough polygons from `../../../borough_boundaries/nybb.shp`.
 - Water `#b8e2f4`, land `#DCDDD3` without outlines, muted gray LION background, current crash percentile colors, roadway widths 2.5/1.75/1.5/1 pixels and opacity 0.75.
 - Independent streets below corridors, intersections above roadways, the five-kilometer navigation buffer, bottom-right zoom controls, and the initial third-farthest view.
 
@@ -52,8 +52,8 @@ Keeping all features and high detail yields a larger archive than an aggressivel
 The completed tiles are already present. Launching the server does not rebuild them. To rebuild later from existing processed inputs:
 
 ```sh
-.venv-1/bin/python -m pip install -r DataScienceCapstone/maplibre_prototype/requirements.txt
-.venv-1/bin/python DataScienceCapstone/maplibre_prototype/build_assets.py
+.venv-1/bin/python -m pip install -r DataScienceCapstone/code/maplibre_prototype/requirements.txt
+.venv-1/bin/python DataScienceCapstone/code/maplibre_prototype/build_assets.py
 ```
 
 The builder never imports/executes map.py, writes production count files, or calls any assignment/geographic construction pipeline. It reads the existing Folium HTML solely for the retained lookup JSON. Temporary GeoJSON tile inputs are removed automatically. Refresh the browser after an intentional asset rebuild.

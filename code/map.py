@@ -1,6 +1,6 @@
 # Build a simple interactive map of NYC's individual LION street segments.
 # Run from the project folder with:
-# .venv-1/bin/python DataScienceCapstone/map.py
+# .venv-1/bin/python DataScienceCapstone/code/map.py
 
 # ----- 1. Import the tools -----
 # Path builds file paths that work regardless of our current working folder.
@@ -628,12 +628,12 @@ navigation.add_to(street_map)
 
 
 # ----- Shoreline-clipped borough land, beneath all LION linework -----
-# The borough folder is beside DataScienceCapstone in the workspace.
+# The borough folder remains beside the repository in the workspace.
 # These polygons are display-only; no analytical geography is rebuilt or clipped.
 street_map.get_root().header.add_child(folium.Element(
     f"<style>#{street_map.get_name()} {{ background: #b8e2f4; }}</style>"
 ))
-borough_file = project_folder.parent / "borough_boundaries" / "nybb.shp"
+borough_file = project_folder.parent.parent / "borough_boundaries" / "nybb.shp"
 borough_land = gpd.read_file(borough_file)[["geometry"]].to_crs(32618)
 # Limit navigation to the borough extent plus five kilometers on each side.
 # Use the projected CRS so the buffer is in meters, then convert the rectangle
