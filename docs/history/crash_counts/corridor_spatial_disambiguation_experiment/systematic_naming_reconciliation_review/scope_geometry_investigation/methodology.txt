@@ -1,0 +1,21 @@
+Only Table 1 has user approval. proposed_additional_corridor_names.json is an
+inactive data dictionary; production code does not read it. Table 2 names remain
+unapproved. No assignment process was rerun and no geographic definitions changed.
+
+The main table uses exact names after the EXISTING normalization plus verified
+literal LION aliases scoped by Join_ID and SpecAddr blank/A/B/C. Counts are distinct
+SegmentIDs on existing nonempty geometries, not raw special-address records.
+Retained source labels were verified against all processed row-signature counts.
+Excluded-original counts identify matching rows removed by the existing filters;
+exclusion reasons are in the CSV/evidence. They may coexist with retained matches.
+
+A zero exact match DOES NOT establish that infrastructure is absent. LION often
+names individual ramps by direction, entrance/exit and street/exit number rather
+than the generic crash label '... RAMP'. Family inventory/evidence files separately
+list those related named features and their RW_TYPE, GenericID and retained state.
+They are inventory candidates for manual inspection, not approved equivalencies.
+There is no new normalization, substring alias, spatial selection or assignment.
+
+RW_TYPE 9 means Ramp; 12 means Non-Physical Street Segment. Removing 12 is not
+removing a physical roadway; it can still remove a generic-network connector.
+Source: https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/lion_metadata.pdf

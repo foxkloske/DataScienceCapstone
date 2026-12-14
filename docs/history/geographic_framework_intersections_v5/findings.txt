@@ -1,0 +1,87 @@
+Separate v5 intersection framework — review version only
+
+Updated count: 41,596 intersections.
+Compared with v4 (41,639): 143 added, 186 removed, net -43.
+105 retained nodes have changes to qualifying names and/or name-pair evidence.
+
+NonPed is retained as source metadata but does not decide either retained-road
+eligibility or physical-roadbed witness eligibility. Ordinary road functions,
+ramps and named highway/bridge/tunnel mainlines are classified separately.
+Standalone facility-named mainlines are distinguished from street-named structures
+(e.g. an ordinary public street crossing a bridge). Approved v2 memberships are
+unchanged; these are intersection-function classifications only.
+
+Dedicated access-road decisions:
+- Airport terminal/access/cargo circulation: explicit names and scoped identities.
+- Park circulation: borough-scoped internal-drive identities, not a generic PARK
+  substring. Queens East/West/Center Drive and ordinary public perimeter streets
+  are not excluded just because similar names identify internal park drives.
+- Driveways: identified dedicated driveways are ineligible. Ambiguous named public
+  roadway/driveway functions remain unresolved. Harlem River Driveway is treated
+  as a vehicular connector rather than a private driveway.
+- Unnamed roads in JFK/LaGuardia review AOIs require function review. These AOIs
+  are neither airport property boundaries nor blanket roadway-exclusion polygons.
+- Named public and highway service streets remain eligible when they serve an
+  airport/park; proximity to a facility does not itself exclude a named public road.
+
+Physical criteria preserved from v4:
+Compatible known A-Z retained endpoint levels qualify eligible roadway pairs.
+Unspecified levels and virtual-node flags require explicit physical-roadbed proof.
+Proof requires separate physical pieces/PhysicalIDs meeting at the same physical
+NODEID and matching known level, connected to the retained generic node through
+explicit faux chains or identifier-linked physical stretches. Traversal stops at
+physical junctions; it does not search the next intersection. Known level conflicts
+cannot be overridden. No nearest-geometry inference and no imputation of * to M.
+Same positive PhysicalID/GenericID, ordinary same-name continuations, ramp-only
+junctions and mainline interchanges are excluded. Only qualifying names/pairs are
+saved for future crash matching, not every name originally associated with a node.
+
+Unresolved:
+257 nodes are withheld: 231 need physical-connectivity evidence and 26 have
+unresolved functions (including unnamed airport-area roads, conflicting source
+name/function records, or a driveway/public-street question).
+186 other retained nodes have unresolved additional pairs; they remain because
+at least one independent eligible physical connection qualifies.
+Of the original 1,597 v4-withheld nodes: 143 qualify, 1,217 now fail eligibility
+criteria, and 237 remain unresolved. The total v5 review queue also includes new
+uncertainties identified by the full-network re-evaluation.
+
+Removed v4 nodes, disjoint review categories:
+72 dedicated park circulation/access;
+39 dedicated airport circulation;
+31 named bridge/tunnel mainlines;
+19 continuations/aliases of the same physical unit;
+6 ramp/mainline connections without an ordinary street;
+19 now withheld pending resolution rather than declared nonexistent.
+
+Previously discussed validation cases:
+14593 Third Avenue/24 Street: retained, same two names, no Gowanus mainline name.
+14535 Hicks Street/Carey entrance: retained.
+15165 Greenwich Street/Carey exit: retained.
+71636 Broadway/Henry Hudson entrance: retained.
+91893 Edson Avenue/New England exit: retained.
+12364 Battery Park Underpass/Carey mainline connection: remains excluded.
+10180 and 10470 known grade-separated test nodes: remain excluded.
+78471 Albany Street/Carey entrance: newly qualifies.
+88110 Kew Gardens Road/Union Turnpike: newly qualifies.
+28331 Jacob Riis driveway connection, 21284 Lincoln Tunnel/ramp junction and
+97471 same-road Jerome Avenue continuation: remain excluded.
+
+The 19 newly withheld former v4 nodes are not claims that physical intersections
+do not exist. Their individual reasons and endpoints are exported for review.
+Examples of prior name-change pairs sharing one PhysicalID were removed; where
+other roadways at that node have unknown levels, the node now needs physical proof
+for the true cross-street pair rather than relying on a continuation's two names.
+
+Open intersections.gpkg / physical_intersections for this version's geography.
+Use qualifying_roadway_pairs.csv for name validation; physical_roadbed_evidence.csv
+contains representation-link and physical witness IDs. Added, removed, changed and
+unresolved CSVs provide the complete audit. function_rules.json records choices.
+Production geography, crash assignments, count files and map are unchanged; SHA256
+checks confirmed all protected files and previous versions remain intact.
+
+Sources supporting facility/representation review:
+https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/lion_metadata.pdf
+https://www.panynj.gov/content/dam/port-authority/pdfs/professional-services/RFIDOC_JFKBackbone.pdf
+https://aemdev.panynj.gov/content/dam/port-authority/about/studies-and-reports-pdfs/FINAL_JFK_North_Cargo_EA.pdf
+https://www.nyc.gov/html/dot/html/pr2025/redesign-central-park-drives.shtml

@@ -1,0 +1,11 @@
+{
+  "battery_underpass_carey_node_12364_excluded": true,
+  "carey_hicks_ramp_street_node_14535_retained": true,
+  "carey_greenwich_exit_node_15165_retained": true,
+  "third_avenue_gowanus_shared_nodes": 70,
+  "third_avenue_gowanus_shared_nodes_retained": 0,
+  "third_avenue_gowanus_shared_nodes_with_unresolved_pairs": 47,
+  "mainline_underpass_tunnel_expressway_names_excluded_from_all_qualifying_pairs": true,
+  "henry_hudson_broadway_entrance_node_71636_retained": true,
+  "new_england_edson_exit_node_91893_retained": true
+}

@@ -1,0 +1,31 @@
+{
+  "previous_intersections": 45199,
+  "revised_intersections": 39402,
+  "added_intersections": 22,
+  "removed_intersections": 5819,
+  "unchanged_nodeids": 39380,
+  "unresolved_connectivity_nodeids": 4443,
+  "unresolved_excluded_nodeids": 3834,
+  "retained_nodes_with_other_unresolved_pairs": 609,
+  "unresolved_pair_reasons": {
+    "Unresolved: level-less or unknown endpoint": 8902,
+    "Unresolved: roadway function": 2709,
+    "Unresolved: virtual-node physical connectivity": 37
+  },
+  "retained_ramp_street_nodeids": 815,
+  "retained_multilevel_nodeids": 2,
+  "retained_nodeids_with_grade_separated_pairs": 48,
+  "retained_nodeids_with_names_removed": 339,
+  "parent_street_framework": "../geographic_framework_ramps_v2/geographic_framework.gpkg",
+  "street_geometries_modified": false,
+  "production_modified": false,
+  "unresolved_nodeids_by_reason_overlapping": {
+    "Unresolved: level-less or unknown endpoint": 2983,
+    "Unresolved: roadway function": 1474,
+    "Unresolved: virtual-node physical connectivity": 19
+  },
+  "retained_multiple_level_nodeids": [
+    43682,
+    24055
+  ]
+}

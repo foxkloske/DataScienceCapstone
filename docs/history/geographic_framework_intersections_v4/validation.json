@@ -1,0 +1,14 @@
+{
+  "recovered_of_47_third_avenue_surface_candidates": 36,
+  "remaining_of_47_third_avenue_surface_candidates": 11,
+  "third_avenue_24_generic_node": 14593,
+  "third_avenue_24_physical_node": 14595,
+  "grade_separated_pairs_reintroduced": 0,
+  "corridor_connections_reintroduced": 0,
+  "battery_underpass_carey_node_12364_remains_excluded": true,
+  "recovery_method_disjoint_node_counts": {
+    "direct physical endpoint": 110,
+    "explicit faux representation links": 169,
+    "identifier-linked physical stretch": 1958
+  }
+}

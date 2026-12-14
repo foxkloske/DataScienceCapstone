@@ -1,0 +1,13 @@
+{
+  "approved_raw_table1_names": 20,
+  "approved_normalized_keys": 19,
+  "approval_dictionary_active": false,
+  "table2_distinct_reported_names": 34,
+  "table2_names_with_retained_corridor_matches": 0,
+  "table2_names_with_retained_ordinary_matches": 4,
+  "table2_names_with_excluded_original_matches": 2,
+  "table2_names_with_no_exact_geometry_match": 30,
+  "matching_method": "Unchanged normalization; exact primary or verified literal LION alias (SpecAddr blank/A/B/C). No suffix removal, parent-family equivalency, fuzzy match or spatial buffer.",
+  "count_unit": "Distinct SegmentID; duplicate SAF records not counted repeatedly. GenericID counts also provided.",
+  "family_inventory_warning": "Lexical family/RW_TYPE inventory is separate supporting evidence, not a claim that any reported generic RAMP/CDR label matches those specific geometries."
+}

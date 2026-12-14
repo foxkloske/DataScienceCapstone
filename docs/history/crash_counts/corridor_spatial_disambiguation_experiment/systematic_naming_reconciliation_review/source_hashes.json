@@ -1,0 +1,13 @@
+{
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/crash_counts/corridor_spatial_disambiguation_experiment/comparison_audit.csv": "d5b4b83fcc86fa02b3539dde994423a8baec891802668ac7e223fe759dcf21b6",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/crash_counts/corridor_spatial_disambiguation_experiment/experiment_summary.json": "34b4acae826cb3cf3f828733883da9bc930c56ead588c8838958e28cda7fe16c",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/corridors/corridor_lookup.csv": "418f03836df5f0e0857f3d13d14111b0f7743d1a95d1f03bdb56ec5affa04fc9",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/crash_counts/corridor_name_alias_experiment/original_accepted_corridor_names.csv": "f6ce45cfe6144d68d905c10b637c8540f10685155d501a7d8de3bf6e4d10f730",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/corridors/corridor_segment_crosswalk.csv": "d8ef43d4f9ffbcf15b5a6ccba19d274196b1fb43148b93e2b4cf6c10a552be2c",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/corridors/lion_corridor_segments.gpkg": "603cba99a79bace8ae8ba8a84b7a362456e65351f9d8f59386c306714ea4441a",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/map.py": "484dced1f28be712f89dc98df13d4eb3251ff1f8f4a05be161239d95750921be",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/CrashTest.py": "3e91f8d73ea08a0411da10cef6c4d0b36ed1fca882dcfe60e5a446e2bb1e6ba4",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/CrashCountProcessing.py": "63dc010f5e976d523bb95748fcd127024428f6156108799f587a925191a9632f",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/nyc_lion_map.html": "cd6a6a9155874ce6e165a56d3d85b4357ceeb77da98fb4129b88d013410e5b9f",
+  "/Users/foxkloske/Desktop/DataScienceFolder/DataScienceCapstone/crash_counts/crash_assignment_audit.csv": "5bab042a6a5c6559f1da646e12d4c3670e7c36aea2affedae3748dbc3afc0fae"
+}

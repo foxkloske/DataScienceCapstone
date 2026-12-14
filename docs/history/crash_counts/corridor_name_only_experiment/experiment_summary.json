@@ -1,0 +1,19 @@
+{
+  "total_crashes": 637256,
+  "previous_corridor_assignments": 53208,
+  "revised_corridor_assignments": 58677,
+  "net_corridor_change": 5469,
+  "newly_matched_total": 10995,
+  "newly_matched_valid_coordinates": 3114,
+  "newly_matched_without_valid_coordinates": 7881,
+  "previous_corridor_matches_lost": 5526,
+  "previous_corridor_matches_changed_to_another_corridor": 199,
+  "previous_overall_assigned": 486441,
+  "revised_overall_assigned": 491910,
+  "previous_overall_assignment_percent": 76.33368693272405,
+  "revised_overall_assignment_percent": 77.19189776165308,
+  "NODEID_assignments": 275736,
+  "GenericID_assignments": 157497,
+  "NODEID_and_GenericID_unchanged": true,
+  "duplicate_normalized_corridor_names": 0
+}

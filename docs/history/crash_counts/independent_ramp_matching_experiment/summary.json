@@ -1,0 +1,21 @@
+{
+  "baseline": "Third corridor experiment; original NODEID/GenericID assignments preserved",
+  "baseline_assigned": 502554,
+  "table2_distinct_names": 34,
+  "included_ramp_exit_names": 22,
+  "excluded_other_scope_names": 12,
+  "eligible_unmatched_crashes": 3279,
+  "additional_assignments": 698,
+  "remaining_unmatched_ramp_crashes": 2581,
+  "unmatched_reasons": {
+    "invalid coordinates": 2580,
+    "unresolved nearest-ramp tie across GenericIDs": 1
+  },
+  "median_distance_m": 1.9947515361111772,
+  "p95_distance_m": 469.0243654717364,
+  "max_distance_m": 13554.76715213876,
+  "assigned_over_50m": 117,
+  "assigned_over_1000m": 27,
+  "tie_tolerance_m": 1e-06,
+  "distance_cutoff_m": null
+}

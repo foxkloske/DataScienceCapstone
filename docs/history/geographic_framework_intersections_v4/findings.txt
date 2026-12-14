@@ -1,0 +1,51 @@
+Physical-roadbed connectivity recovery, separate v4 geographic candidate
+
+Starting scope: 3,834 withheld v3 NODEIDs.
+Recovered: 2,237 additional intersections.
+Updated intersection count: 41,639 (39,402 v3 + 2,237).
+Still withheld/unresolved: 1,597.
+
+Disjoint recovery evidence categories:
+110 direct physical-endpoint witnesses;
+169 faux-linked physical-roadbed witnesses;
+1,958 remaining identifier-linked physical-stretch witnesses.
+A single recovered node may have several kinds of evidence; categories above
+use direct evidence first, then faux evidence, then physical stretch evidence.
+
+Test NODEID 14593 is recovered as Third Avenue / 24 Street only. Its physical
+witness is NODEID 14595, level M for both streets. 24 Street's explicit faux
+chain is SegmentIDs 0323275, 0323276. Third Avenue physical SegmentID 0022041
+has PhysicalID 37794; 24 Street physical SegmentID 0146655 has PhysicalID 42428.
+Other valid roadbed pieces at that same physical junction are also documented.
+The Gowanus Expressway is not a participating roadway or matching name.
+
+36 of the 47 previously unresolved Third Avenue/Gowanus surface candidates are
+recovered; 11 remain unresolved. Do not infer that those 11 are not real streets.
+
+Recovery requires two distinct physical roadways sharing a physical NODEID and
+known compatible level. Same names, intersecting shapes, shared GenericID or
+shared PhysicalID alone are not sufficient. A retained pair must link to that
+physical node via explicit faux edges or a bounded identifier-linked physical
+stretch. Traversal cannot go past a physical junction to search for another.
+Any known incompatible endpoint/path levels reject the proposed evidence.
+Only eligible ordinary/ordinary or ramp/ordinary pairs are considered. Original
+highway/corridor roles remain excluded; no confirmed grade-separated v3 pair is
+reintroduced. Non-ramp mainline pieces are never used as ramp witnesses.
+
+1,372 of the 1,597 still-withheld nodes have unresolved roadway-function evidence.
+Remaining cases lack sufficient permitted physical-topology proof. Vehicle-only
+roadways are not silently reclassified as ordinary streets merely because their
+geometry is physical. The pre-existing 609 retained v3 nodes with other unresolved
+pairs were outside this withheld-node recovery scope. Restoring one eligible pair
+does not resolve every other connection at a recovered node; summary.json records
+how many recovered nodes still have other unresolved pairs.
+
+This version references v2 streets/corridors and preserves original generic node
+IDs and coordinates. Physical node locations and IDs are evidence, not replacement
+analysis-unit IDs. Future crash matching must use v3 qualified pairs plus v4
+recovered pairs, not all original names at a node. Production geography, code,
+assignments and HTML remain unchanged, verified by SHA256 hashes.
+
+Official metadata:
+https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/lion_metadata.pdf
+https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/ldf_metadata.pdf

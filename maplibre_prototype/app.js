@@ -1,0 +1,349 @@
+/* All assets are local; analytical tooltip data loads after the map is usable. */
+(async function () {
+  const status = document.getElementById('status');
+  // Header disclosure is independent of map initialization and tile requests.
+  const header = document.getElementById('site-header');
+  const aboutButton = document.getElementById('about-button');
+  const aboutMenu = document.getElementById('about-menu');
+  function closeAbout(returnFocus=false) {
+    aboutMenu.hidden=true;aboutButton.setAttribute('aria-expanded','false');
+    if(returnFocus)aboutButton.focus();
+  }
+  aboutButton.addEventListener('click',()=>{
+    const opening=aboutMenu.hidden;
+    aboutMenu.hidden=!opening;aboutButton.setAttribute('aria-expanded',String(opening));
+  });
+  // Capture outside clicks before the map handles/stops their propagation.
+  document.addEventListener('click',event=>{
+    if(!header.contains(event.target))closeAbout();
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!aboutMenu.hidden){closeAbout(true);event.preventDefault();}
+  },true);
+  const config = await fetch('assets/config.json').then(r => {
+    if (!r.ok) throw new Error('Could not load prototype configuration');
+    return r.json();
+  });
+  const protocol = new pmtiles.Protocol();
+  maplibregl.addProtocol('pmtiles', protocol.tile);
+  const archive = new URL('assets/nyc.pmtiles', location.href).href;
+  const width = ['match', ['get', 'Carto_Display_Level'], '10', 2.5, '20', 1.75, '30', 1.5, 1];
+  const source = {type:'vector', url:'pmtiles://' + archive, attribution:'NYC Department of City Planning; NYC Open Data'};
+  const container = document.getElementById('map');
+  const [[navWest, navSouth], [navEast, navNorth]] = config.navigationBounds;
+  const navX = [(navWest + 180) / 360, (navEast + 180) / 360];
+  const navY = [mercatorY(navNorth), mercatorY(navSouth)];
+  function latitudeFromY(y) {return Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;}
+  function clamp(value, minimum, maximum) {return Math.max(minimum, Math.min(maximum, value));}
+  function constrainAxis(value, minimum, maximum, halfViewport) {
+    // Leaflet allows the viewport to be wider than maxBounds at far zooms.
+    // In that case lock this axis to the bounds center, rather than zooming in.
+    return maximum-minimum <= 2*halfViewport ? (minimum+maximum)/2 :
+      clamp(value, minimum+halfViewport, maximum-halfViewport);
+  }
+  function clampNavigationCamera(next) {
+    const worldSize = 512 * 2**next.zoom;
+    const x = constrainAxis((next.center.lng+180)/360, navX[0], navX[1], container.clientWidth/(2*worldSize));
+    const y = constrainAxis(mercatorY(next.center.lat), navY[0], navY[1], container.clientHeight/(2*worldSize));
+    // Public MapLibre camera hook: constrain pan, never add a zoom restriction.
+    return {center:new maplibregl.LngLat(x*360-180, latitudeFromY(y))};
+  }
+  const map = new maplibregl.Map({
+    container:'map', center:[-73.94,40.71], zoom:10, bearing:0, pitch:0,
+    transformCameraUpdate:clampNavigationCamera, maxPitch:0, renderWorldCopies:false,
+    scrollZoom:false, doubleClickZoom:false, touchZoomRotate:false,
+    dragRotate:false, touchPitch:false, attributionControl:false,
+    style:{version:8, sources:{nyc:source}, layers:[
+      {id:'water',type:'background',paint:{'background-color':'#b8e2f4'}},
+      {id:'boroughs',source:'nyc','source-layer':'borough_land',type:'fill',paint:{'fill-color':'#DCDDD3','fill-opacity':1,'fill-antialias':false}},
+      {id:'lion-background',source:'nyc','source-layer':'lion_background',type:'line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#c8c8c8','line-width':1,'line-opacity':.65}},
+      {id:'streets',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'GenericID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','CrashColor'],'line-width':width,'line-opacity':.75}},
+      {id:'corridors',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'CorridorID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','CrashColor'],'line-width':width,'line-opacity':.75}},
+      {id:'intersections',source:'nyc','source-layer':'intersections',type:'circle',layout:{visibility:'none'},paint:{'circle-color':['get','CrashColor'],'circle-radius':0,'circle-opacity':1,'circle-stroke-width':0}}
+    ]}
+  });
+  window.prototypeMap = map;
+  map.touchZoomRotate.disableRotation();
+  // NYC DCP / NYC Open Data acknowledgments remain in source.attribution above
+  // for the future About section; retain applicable attribution when publishing.
+  // Match Leaflet's fitted geographic scale: Leaflet uses a 256px world tile,
+  // MapLibre uses 512px. Keep the original scale reference and initial offset +2.
+  function mercatorY(lat) {const s = Math.sin(lat*Math.PI/180); return .5-Math.log((1+s)/(1-s))/(4*Math.PI);}
+  const [[west,south],[east,north]] = config.fitBounds;
+  const rect = map.getContainer().getBoundingClientRect();
+  const spanX = (east-west)/360, spanY = mercatorY(south)-mercatorY(north);
+  const leafletMinimum = Math.floor(Math.log2(Math.min(rect.width/(256*spanX),rect.height/(256*spanY))));
+  // Retain the original minimum as a reference for intersection sizing,
+  // but omit its farthest stop from the available navigation levels.
+  const minimumZoom = leafletMinimum-1;
+  const zoomLevels = Array.from({length:5}, (_,index) => minimumZoom+index+1);
+  const centerY = (mercatorY(north)+mercatorY(south))/2;
+  const centerLat = latitudeFromY(centerY);
+  map.setMinZoom(zoomLevels[0]); map.setMaxZoom(zoomLevels[zoomLevels.length-1]);
+  map.jumpTo({center:[(west+east)/2,centerLat],zoom:minimumZoom+2});
+  let selectedLevel = 1; // Same initial scale, now the second of five stops.
+  const zoomButtons = [];
+  function updateZoomButtons() {
+    zoomButtons.forEach(({button, direction}) => {
+      button.disabled = direction>0 ? selectedLevel===zoomLevels.length-1 : selectedLevel===0;
+      button.setAttribute('aria-disabled', String(button.disabled));
+    });
+  }
+  function stepZoom(direction, around) {
+    const target = clamp(selectedLevel+direction, 0, zoomLevels.length-1);
+    if (target===selectedLevel) return;
+    selectedLevel = target;
+    updateZoomButtons();
+    // The chosen endpoint is always discrete. Intermediate zoom values exist
+    // only during this short animation, never as wheel-driven free zoom.
+    const options = {zoom:zoomLevels[target], duration:260, easing:t=>t*(2-t)};
+    if (around) options.around = around;
+    map.easeTo(options);
+  }
+  // Use MapLibre's existing button appearance with the same discrete controller,
+  // including during an animation (native zoomIn adds to a fractional zoom).
+  const zoomControl = {
+    onAdd() {
+      const group = document.createElement('div');
+      group.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+      for (const [direction, name] of [[1,'in'],[-1,'out']]) {
+        const button = document.createElement('button');
+        button.type='button';button.className='maplibregl-ctrl-zoom-'+name;
+        button.title='Zoom '+name;button.setAttribute('aria-label',button.title);
+        const icon=document.createElement('span');
+        icon.className='maplibregl-ctrl-icon';icon.setAttribute('aria-hidden','true');
+        button.appendChild(icon);button.addEventListener('click',()=>stepZoom(direction));
+        zoomButtons.push({button,direction});group.appendChild(button);
+      }
+      group.addEventListener('dblclick',event=>event.stopPropagation());
+      this.element=group;updateZoomButtons();return group;
+    },
+    onRemove() {this.element.remove();}
+  };
+  map.addControl(zoomControl,'bottom-right');
+
+  // Recognize a new gesture from a short pause or a fresh pulse after decay.
+  // Momentum keeps falling, so it cannot repeatedly unlock the zoom controller.
+  // No timer or pointer movement is needed to rearm consecutive scrolls.
+  const gestureIdleMs = 140, wheelThresholdPx = 12;
+  let gestureTaken=false, accumulatedWheel=0, lastWheel=0;
+  let wheelDirection=0, peakDelta=0, tailDelta=0;
+  const canvasContainer = map.getCanvasContainer();
+  canvasContainer.addEventListener('wheel', event => {
+    event.preventDefault();
+    // Ignore horizontal/no-op events before updating the vertical gesture state.
+    if (!event.deltaY || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+    const scale=event.deltaMode===1 ? 16 : event.deltaMode===2 ? container.clientHeight : 1;
+    const delta=event.deltaY*scale, magnitude=Math.abs(delta), direction=Math.sign(delta);
+    const now=performance.now();
+    const quiet=now-lastWheel>gestureIdleMs;
+    const reversed=gestureTaken && direction!==wheelDirection && magnitude>=6;
+    const freshPulse=gestureTaken && tailDelta<=peakDelta*.35 &&
+      magnitude>=Math.max(6,tailDelta*3);
+    if (quiet || reversed || freshPulse) {
+      gestureTaken=false;accumulatedWheel=0;peakDelta=0;tailDelta=magnitude;
+      wheelDirection=direction;
+    }
+    lastWheel=now;
+    // Reset the tail reference on a rising peak: acceleration at the start of
+    // ONE gesture must not be mistaken for momentum followed by a new gesture.
+    if (magnitude>peakDelta) {peakDelta=magnitude;tailDelta=magnitude;}
+    else tailDelta=Math.min(tailDelta,magnitude);
+    if (gestureTaken) return;
+    if (direction!==wheelDirection) {accumulatedWheel=0;wheelDirection=direction;}
+    accumulatedWheel+=delta;
+    if (Math.abs(accumulatedWheel)<wheelThresholdPx) return;
+    gestureTaken=true;
+    const rect=canvasContainer.getBoundingClientRect();
+    stepZoom(accumulatedWheel<0?1:-1, map.unproject([event.clientX-rect.left,event.clientY-rect.top]));
+  }, {passive:false});
+
+  // Keep other zoom inputs on those same five endpoints, without a zoomend snap.
+  map.on('dblclick',event=>{event.preventDefault();stepZoom(event.originalEvent.shiftKey?-1:1,event.lngLat);});
+  canvasContainer.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!['+','=','-','_'].includes(event.key)) return;
+    event.preventDefault();event.stopImmediatePropagation();
+    stepZoom(event.key==='-' || event.key==='_' ? -1 : 1);
+  }, true);
+  // Two-finger touchscreen pinch also takes one step; single-finger drag remains
+  // native. Mac trackpad pinch emits ctrl+wheel and uses the wheel handler above.
+  let pinchStart=0, pinchTaken=false;
+  function touchDistance(touches) {return Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);}
+  canvasContainer.addEventListener('touchstart',event=>{
+    if(event.touches.length===2){pinchStart=touchDistance(event.touches);pinchTaken=false;}
+  },{passive:true});
+  canvasContainer.addEventListener('touchmove',event=>{
+    if(event.touches.length!==2 || !pinchStart)return;
+    event.preventDefault();
+    const ratio=touchDistance(event.touches)/pinchStart;
+    if(!pinchTaken && (ratio>1.08 || ratio<1/1.08)) {
+      pinchTaken=true;stepZoom(ratio>1?1:-1);
+    }
+  },{passive:false});
+  canvasContainer.addEventListener('touchend',event=>{
+    if(event.touches.length<2){pinchStart=0;pinchTaken=false;}
+  },{passive:true});
+  function intersectionStyle() {
+    const offset=map.getZoom()-minimumZoom;
+    const radius=offset>=5-.001?3:offset>=4-.001?2:offset>=3-.001?1:0;
+    map.setLayoutProperty('intersections','visibility',radius?'visible':'none');
+    map.setPaintProperty('intersections','circle-radius',radius);
+  }
+  map.on('load', () => {intersectionStyle();status.textContent='Viewport vector tiles · GPU rendering';document.title='NYC Mobility Frictions — ready';});
+  map.on('zoom', () => {if(map.getLayer('intersections'))intersectionStyle();});
+  map.on('error', event => {console.error(event.error);status.textContent='Map error: '+(event.error?.message||'see browser console');document.title='Map error — '+(event.error?.message||'unknown');});
+  // One shared hover popup; the existing lookup asset is fetched once AFTER
+  // the map is usable. It never blocks viewport tile loading or the first view.
+  const tooltip = new maplibregl.Popup({closeButton:false,closeOnClick:false,
+    closeOnMove:false,focusAfterOpen:false,offset:10,maxWidth:'none',className:'analytical-tooltip'});
+  const streetParking = [
+    ['ParkingDoubleParking','Double parking'],['ParkingTrafficObstruction','Traffic obstruction'],
+    ['ParkingBikeLaneObstruction','Bike lane obstruction'],['ParkingSidewalkObstruction','Sidewalk obstruction']
+  ];
+  const nodeParking = [['ParkingCrosswalkObstruction','Crosswalk obstruction'],
+    ['ParkingIntersectionObstruction','Intersection obstruction']];
+  const serviceCategories = [
+    ['ServiceStreetCondition','Street condition'],['ServiceLighting','Street lighting'],
+    ['ServiceSignals','Traffic signals'],['ServiceSidewalk','Sidewalk condition'],
+    ['ServiceCurb','Curb condition'],['ServiceSnow','Snow and ice'],
+    ['ServiceStreetSigns','Street signage'],['ServiceHighway','Highway condition'],
+    ['ServiceHighwaySigns','Highway signage'],['ServiceBridge','Bridge condition'],['ServiceTunnel','Tunnel condition']
+  ];
+  const tooltipFormats = {
+    GenericID:{fields:[['Street','Street:'],['SAFStreetName','Alternate name:'],['GenericID','GenericID:'],
+      ['CrashCount','Assigned crashes:'],['CrashPercentileLabel','Street percentile:']],parking:streetParking},
+    CorridorID:{fields:[['CorridorName','Corridor:'],['CorridorID','CorridorID:'],
+      ['CrashCount','Assigned crashes:'],['CrashPercentileLabel','Corridor percentile:']],parking:[]},
+    NODEID:{fields:[['NODEID','Node ID:'],['IntersectingStreets','Intersecting streets:'],
+      ['CrashCount','Assigned crashes:'],['CrashPercentileLabel','Intersection percentile:']],parking:nodeParking}
+  };
+  let lookupTables, lookupPromise, lookupFailed=false;
+  let pointerInside=false, pointerPoint, activeFeature, activeKey, contentKey;
+  let hoverFrame=0, lastQueryPoint, mapReady=false;
+  function hideHover() {
+    activeFeature=null;activeKey=null;tooltip.remove();map.getCanvas().style.cursor='';
+  }
+  function lookupIdentity(feature) {
+    const properties=feature.properties;
+    const identifier=feature.layer.id==='intersections'?'NODEID':feature.layer.id==='corridors'?'CorridorID':'GenericID';
+    const key=identifier==='CorridorID'?String(properties.CorridorID):
+      identifier==='GenericID'&&(!properties.GenericID||Number(properties.GenericID)<=0)?
+      'missing:'+String(properties.SegmentID??'').trim():String(Number(properties[identifier]));
+    return {identifier,key,cacheKey:JSON.stringify([identifier,key,identifier==='GenericID'?properties.NameVariant??0:0])};
+  }
+  function renderHover() {
+    if(!lookupTables||!activeFeature||!pointerInside||map.isMoving())return;
+    const {identifier,key,cacheKey}=lookupIdentity(activeFeature);
+    const table=lookupTables[identifier],record=table?.rows[key];
+    if(!record){tooltip.remove();return;}
+    if(contentKey!==cacheKey) {
+      const properties={...activeFeature.properties};
+      table.fields.forEach((field,i)=>{properties[field]=record[i];});
+      if(identifier==='GenericID') {
+        const names=properties._Names[properties.NameVariant??0];
+        properties.Street=names[0];properties.SAFStreetName=names[1];
+      }
+      const element=document.createElement('table');
+      function row(label,value) {
+        const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+        th.textContent=label;
+        td.textContent=value==null?'':typeof value==='object'?JSON.stringify(value):String(value);
+        tr.append(th,td);element.appendChild(tr);
+      }
+      function section(title,categories) {
+        const positive=categories.filter(([field])=>Number(properties[field])>0);
+        if(!positive.length)return;
+        const tr=document.createElement('tr'),th=document.createElement('th');
+        th.colSpan=2;th.textContent=title;tr.appendChild(th);element.appendChild(tr);
+        positive.forEach(([field,label])=>row(label+':',properties[field]));
+      }
+      tooltipFormats[identifier].fields.forEach(([field,label])=>row(label,properties[field]));
+      section('Parking violations — FY2020–2027',tooltipFormats[identifier].parking);
+      section('311 service requests — 2020 onward',serviceCategories);
+      tooltip.setDOMContent(element);contentKey=cacheKey;
+    }
+    tooltip.setLngLat(map.unproject([pointerPoint.x,pointerPoint.y]));
+    if(!tooltip.isOpen())tooltip.addTo(map);
+  }
+  function loadLookups() {
+    if(lookupPromise||lookupFailed)return lookupPromise;
+    lookupPromise=fetch(config.lookups).then(response=>{
+      if(!response.ok)throw new Error('Analytical lookup download failed');
+      return response.json(); // The existing server supplies Content-Encoding: gzip.
+    }).then(tables=>{lookupTables=tables;renderHover();return tables;}).catch(error=>{
+      lookupFailed=true;console.error(error);status.textContent='Analytical tooltip data could not be loaded.';
+    });
+    return lookupPromise;
+  }
+  // Query a small box, then retain the original circular hit areas. A box alone
+  // would make tiny intersection dots much easier to hit than in Folium.
+  const priority={intersections:3,corridors:2,streets:1};
+  const roadWidths={'10':2.5,'20':1.75,'30':1.5};
+  function lineHit(coordinates,point,radiusSquared) {
+    if(!coordinates.length)return false;
+    let previous=map.project(coordinates[0]);
+    for(let i=1;i<coordinates.length;i++) {
+      const next=map.project(coordinates[i]),dx=next.x-previous.x,dy=next.y-previous.y;
+      const t=dx||dy?clamp(((point.x-previous.x)*dx+(point.y-previous.y)*dy)/(dx*dx+dy*dy),0,1):0;
+      const x=previous.x+t*dx-point.x,y=previous.y+t*dy-point.y;
+      if(x*x+y*y<=radiusSquared)return true;
+      previous=next;
+    }
+    return false;
+  }
+  function featureHit(feature,point,nodeRadius) {
+    if(feature.layer.id==='intersections') {
+      const projected=map.project(feature.geometry.coordinates);
+      return Math.hypot(projected.x-point.x,projected.y-point.y)<=nodeRadius;
+    }
+    const radius=5.5+(roadWidths[feature.properties.Carto_Display_Level]??1)/2;
+    const geometry=feature.geometry;
+    return geometry.type==='LineString'?lineHit(geometry.coordinates,point,radius*radius):
+      geometry.type==='MultiLineString'&&geometry.coordinates.some(line=>lineHit(line,point,radius*radius));
+  }
+  function queryHover() {
+    hoverFrame=0;
+    if(!pointerInside||!mapReady||map.isMoving())return;
+    if(lastQueryPoint&&lastQueryPoint.x===pointerPoint.x&&lastQueryPoint.y===pointerPoint.y)return;
+    lastQueryPoint={...pointerPoint};
+    const nodeRadius=map.getLayoutProperty('intersections','visibility')==='none'?0:
+      Number(map.getPaintProperty('intersections','circle-radius'));
+    const layers=nodeRadius>0?['intersections','corridors','streets']:['corridors','streets'];
+    const point=pointerPoint,radius=6.75;
+    // One native, spatially indexed query; no scans through the citywide network.
+    const features=map.queryRenderedFeatures([[point.x-radius,point.y-radius],[point.x+radius,point.y+radius]],{layers});
+    let best=null,bestPriority=-1,bestOrder=-1;
+    for(const feature of features) {
+      const rank=priority[feature.layer.id],order=Number(feature.properties.PieceID??feature.id??0);
+      if(rank<bestPriority||(rank===bestPriority&&order<=bestOrder))continue;
+      if(!featureHit(feature,point,nodeRadius))continue;
+      // Stable piece order reproduces the former last-drawn roadway priority,
+      // including at tile boundaries where a piece may appear more than once.
+      best=feature;bestPriority=rank;bestOrder=order;
+    }
+    if(!best){hideHover();return;}
+    const key=lookupIdentity(best).cacheKey;
+    if(key!==activeKey){tooltip.remove();activeFeature=best;activeKey=key;}
+    map.getCanvas().style.cursor='pointer';
+    if(lookupTables)renderHover();else loadLookups();
+  }
+  function scheduleHover(force=false) {
+    if(force)lastQueryPoint=null;
+    if(!hoverFrame&&pointerInside&&mapReady)hoverFrame=requestAnimationFrame(queryHover);
+  }
+  map.on('mousemove',event=>{pointerInside=true;pointerPoint={x:event.point.x,y:event.point.y};scheduleHover();});
+  canvasContainer.addEventListener('mouseleave',()=>{
+    pointerInside=false;lastQueryPoint=null;
+    if(hoverFrame){cancelAnimationFrame(hoverFrame);hoverFrame=0;}
+    hideHover();
+  });
+  map.on('movestart',()=>{hideHover();lastQueryPoint=null;});
+  map.on('moveend',()=>scheduleHover(true));
+  map.once('load',()=>{mapReady=true;scheduleHover(true);});
+  map.on('idle',()=>scheduleHover(true)); // Recheck once when newly fetched tiles finish.
+  map.once('idle',()=>{
+    if(window.requestIdleCallback)requestIdleCallback(loadLookups);else setTimeout(loadLookups,0);
+  });
+  new ResizeObserver(() => map.resize()).observe(map.getContainer());
+})().catch(error => {document.getElementById('status').textContent=error.message;console.error(error);});

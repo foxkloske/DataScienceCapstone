@@ -1,0 +1,73 @@
+{
+  "NonPed": "Not used for eligibility",
+  "airport_pattern": "^(?:JFK (?:ACCESS ROAD|TERMINAL\\b)|LGA (?:TERMINAL\\b|TERMINALS\\b|ACCESS ROAD)|LA GUARDIA AIRPORT\\b|LAGUARDIA AIRPORT\\b)",
+  "airport_exact_queens": [
+    "CARGO PLAZA",
+    "COMPASS ROAD",
+    "EASTERN ROAD",
+    "FEDERAL CIRCLE",
+    "GENERAL AVIATION WAY",
+    "NORTH CARGO ROAD",
+    "NORTH SERVICE COURT",
+    "PILOT ROAD",
+    "SOUTH CARGO ROAD",
+    "SOUTH SERVICE COURT"
+  ],
+  "unnamed_airport_area_roads": "Unresolved function in documented JFK/LGA review AOIs, not automatic exclusions",
+  "park_names_by_borough": {
+    "1": [
+      "102 STREET CROSSING",
+      "CENTER DRIVE",
+      "EAST DRIVE",
+      "TERRACE DRIVE",
+      "WEST DRIVE"
+    ],
+    "2": [
+      "ORCHARD BEACH BUS TERMINAL LOOP",
+      "ORCHARD BEACH CIRCLE",
+      "ORCHARD BEACH MALL",
+      "ORCHARD BEACH ROAD",
+      "PARK DRIVE"
+    ],
+    "3": [
+      "CENTER DRIVE",
+      "EAST DRIVE",
+      "LITCHFIELD DRIVE",
+      "WELLHOUSE DRIVE",
+      "WEST DRIVE"
+    ],
+    "4": [
+      "BELMONT PARK ACCESS ROAD",
+      "EAST MEADOW LAKE BRIDGE",
+      "FOREST PARK DRIVE",
+      "JACOB RIIS PARK DRIVEWAY",
+      "MEADOW LAKE BRIDGE SOUTH",
+      "MEADOW LAKE DRIVE",
+      "MEADOW LAKE PROMENADE",
+      "MEADOW LAKE ROAD EAST",
+      "MEADOW LAKE ROAD WEST"
+    ],
+    "5": [
+      "SILVER LAKE PARK ROAD",
+      "WILLOWBROOK PARK ROAD"
+    ]
+  },
+  "ramp_name_hint": "\\b(?:ENTRANCE|EXIT|RAMP|EN|ET)\\b",
+  "standalone_named_bridge_tunnel_mainline": true,
+  "ambiguous_driveway_names": "Unresolved; do not infer private access solely from name",
+  "same_road": "Same positive PhysicalID, same positive GenericID, or same normalized ordinary-street name",
+  "airport_review_bounds_lon_lat": {
+    "JFK": [
+      -73.84,
+      40.62,
+      -73.74,
+      40.67
+    ],
+    "LGA": [
+      -73.895,
+      40.765,
+      -73.85,
+      40.795
+    ]
+  }
+}

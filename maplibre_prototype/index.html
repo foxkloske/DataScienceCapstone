@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NYC Mobility Frictions — MapLibre prototype</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/maplibre-gl.js" defer></script>
+<script src="vendor/pmtiles.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <button class="about-button" id="about-button" type="button" aria-expanded="false" aria-controls="about-menu">
+    <span>ABOUT</span>
+    <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <nav class="about-menu" id="about-menu" aria-label="About" hidden>
+    <ul>
+      <li><a href="presentation.html">Presentation</a></li>
+      <li><a href="paper.html">Paper</a></li>
+      <li><a href="about-creator.html">About the creator</a></li>
+    </ul>
+  </nav>
+</header>
+<span id="status" class="visually-hidden" role="status">Loading…</span>
+<main id="map" aria-label="Interactive NYC mobility friction map"></main>
+<div class="legend"><b>Assigned crash-count percentile</b><br>
+Calculated separately for streets, corridors and intersections.<br>
+<span style="color:#e51f1f">■</span> 75–100th percentile<br>
+<span style="color:#f2a134">■</span> 50–&lt;75th percentile<br>
+<span style="color:#f7e379">■</span> 25–&lt;50th percentile<br>
+<span style="color:#bbdb44">■</span> 0–&lt;25th percentile<br>
+<span style="color:#44ce1b">■</span> Zero assigned crashes<br>
+<span style="color:#999999">■</span> Missing geographic ID<br>
+<small>Only positive counts are ranked. Colors are not traffic-adjusted risk.<br>Click a feature to inspect its identifiers.</small>
+</div>
+<noscript>JavaScript and WebGL are required to view this prototype.</noscript>
+</body>
+</html>

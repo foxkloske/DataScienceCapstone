@@ -1,0 +1,40 @@
+{
+  "baseline_total_corridor_assignments": 69321,
+  "baseline_street_only_assignments": 65020,
+  "total_street_only_crashes": 141375,
+  "unmatched_street_only_before_review": 76355,
+  "distinct_reported_names": 4346,
+  "compared_approved_corridors": 54,
+  "category_potential_unique_crashes": {
+    "Straightforward": 4952,
+    "Scope": 3631,
+    "Ambiguous": 471
+  },
+  "grand_total_unique_potential_crashes": 9054,
+  "projected_street_only_assigned_if_straightforward_approved": 69972,
+  "projected_street_only_assignment_percent": 49.49389920424403,
+  "baseline_street_only_assignment_percent": 45.99115826702034,
+  "ordinary_exclusive_primary_or_verified_alias_crashes": 65433,
+  "ordinary_exclusive_primary_name_crashes": 64299,
+  "ordinary_exclusive_verified_alias_only_crashes": 1134,
+  "no_identifiable_corridor_equivalency_including_ordinary": 65610,
+  "other_unidentified_crashes": 177,
+  "existing_accepted_ambiguity_excluded_from_new_equivalencies": 1691,
+  "partition": {
+    "Ambiguous": 471,
+    "Exclusively ordinary retained name": 65433,
+    "Existing accepted ambiguity; not naming reconciliation": 1691,
+    "No identifiable corridor equivalency": 177,
+    "Scope": 3631,
+    "Straightforward": 4952
+  },
+  "method": "All 4346 raw names compared with all approved names and full unchanged accepted sets; all checked against retained ordinary primary names and verified ordinary aliases. Screening scores only suggest review; no scores or proposals used to assign observations.",
+  "ordinary_definition": "Exact primary or verified LION alias name under existing normalization, outside accepted/proposed corridor associations. Aliases scoped to retained ordinary SegmentID/Street/SAFStreetName metadata and SpecAddr blank/A/B/C. No inferred equivalencies.",
+  "potential_definition": "Upper bounds conditional on approval and scope/identity verification. Multi-corridor rows overlap; unique totals deduplicate crash IDs. Existing name ambiguities require unchanged disambiguation and are not new naming recovery.",
+  "multi_candidate_without_coordinates_by_category": {
+    "Straightforward": 0,
+    "Scope": 872,
+    "Ambiguous": 228
+  },
+  "simultaneous_approval_assignable_upper_bound_before_spatial_ties": 7954
+}

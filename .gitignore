@@ -1,0 +1,71 @@
+# Original geographic inputs and bulk tabular data
+/lion/
+/borough_boundaries/
+*.gdb/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.zip
+*.parquet
+*.feather
+*.csv
+
+# Approved corridor definitions are source configuration, not outputs.
+!/corridors/corridor_lookup.csv
+
+# Generated geography, observations, samples, audits, and counts
+/geographic_framework/
+/geographic_framework_ramps_v2/
+/crash_counts/
+/parking_counts/
+/parking_samples/
+/parking_address_experiment/
+/311_cache/
+/311_counts/
+/311_samples/
+/311_complaint_type_counts_2020_present.metadata.json
+
+# Generated websites and vector/lookup assets (retain frontend and build scripts)
+/nyc_lion_map.html
+/maplibre_prototype/assets/
+*.pmtiles
+*.mbtiles
+
+# Historical archive, caches, and local Python environments
+/archive/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv*/
+venv/
+env/
+.DS_Store
+
+# Credentials and machine-local secrets
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+credentials*
+secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Additional common local build/cache and authentication files
+node_modules/
+.ipynb_checkpoints/
+*.log
+.netrc
+.pypirc
+.npmrc
+service-account*.json
+client_secret*.json

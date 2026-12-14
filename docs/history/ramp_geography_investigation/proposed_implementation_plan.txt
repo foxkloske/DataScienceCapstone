@@ -1,0 +1,61 @@
+AUDIT ONLY: no production changes made.
+
+Preserve all current base filters, the 54 approved corridor names/IDs, and original
+LION IDs/geometries. Table 1 additional crash-name approvals remain inactive.
+
+1. Define IsRamp from trimmed RW_TYPE == '9' at source segment-row level.
+2. Exclude IsRamp rows before selecting approved-name corridor seeds. Propagate
+   CorridorID through GenericID ONLY to non-ramp rows, then enforce the ramp-null
+   CorridorID invariant again after every merge, export, and reload.
+3. Use ordinary geometry = retained non-corridor pieces with positive GenericID,
+   including ALL ramps. Never reconstruct those geometries by selecting every
+   row of the unpartitioned network sharing a GenericID. Keep typed analysis keys
+   (CorridorID vs GenericID) and preserve SegmentID crosswalks. Nine GenericIDs
+   will legitimately span mainline corridor and independent ramp roles.
+4. Preserve current non-ramp named-corridor pieces for this projection. Do NOT
+   restrict corridors automatically to RW_TYPE 2/3/4: 1,213 current corridor
+   SegmentIDs are coded RW_TYPE 1, including all Rockaway Freeway geometry and
+   the retained Goethals Bridge piece. Flag street-coded ramp/approach labels for
+   functional review rather than silently changing other geographic rules.
+5. Load NodeIDFrom/NodeIDTo AND corresponding NodeLevelF/NodeLevelT. Build endpoint
+   records after the unit-role partition. Separate analysis-unit membership from
+   physical junction role: an independent GenericID can still be highway/bridge
+   geometry and must not automatically count as an ordinary surface street.
+6. Provisional junction rule: within the same NODEID and known compatible physical
+   level, keep a pair of differently named ordinary surface streets, or a ramp plus
+   ordinary surface street. A ramp-street connection may be valid even if the
+   names coincide; this adds 34 nodes missed by the current two-name-only rule.
+   Exclude ramp-only and ramp-mainline-only nodes. Do not drop an entire mixed-level
+   NODEID if it contains a valid ordinary/ramp-street pair at another level.
+7. Treat '*' and other level-less/unknown codes as unresolved, NOT as ground M.
+   VIntersect is a review flag, not automatic proof of disconnection. Keep a
+   separate review queue and inspect physical roadbed topology/authoritative
+   connectivity if needed without changing retained geometry filters.
+8. Resolve functional-role ambiguities before finalizing NODEIDs: 1,862 noncorridor
+   bridge/tunnel SegmentIDs and 241 independent RW1 pieces with ramp-like labels
+   need classification. Four NODEIDs contain eligible pairs on multiple levels.
+   Also review degree-two/name-change cases instead of assuming every named node
+   is an actual intersection. These are reasons the node projection is conditional.
+9. Validate exclusive piece membership, zero RW9 in corridors, unchanged retained
+   source count/geometry and corridor definitions, no double counting by mixed
+   GenericID, and endpoint-level evidence for every retained intersection.
+10. After user approval, produce new VERSIONED processed geographic datasets and
+    crosswalks, report membership/node changes, then separately request/run the
+    downstream assignment and visualization updates as authorized. Existing crash
+    assignments and percentiles must not be reused against new units silently.
+
+Projected membership with the RW9-only removal: 108 ramps move from corridors,
+6,444 -> 6,336 distinct corridor SegmentIDs; 117,616 -> 117,724 independent
+SegmentIDs; 88,576 -> 88,654 independent GenericIDs. All 54 corridors keep geometry.
+Total retained 142,705 source rows / 124,069 distinct SegmentIDs is unchanged.
+
+Conditional intersection projection using RW1 noncorridor surface-street roles:
+45,199 -> 39,593 known same-level eligible NODEIDs (5,640 old removed, 34 added).
+39,538 are eligible under ground-M-only interpretation. 2,457 additional candidates
+have unresolved level connectivity. Including ALL noncorridor bridges/tunnels as
+ordinary would produce 39,816 known same-level nodes, but is not recommended without
+functional review. The current result is a proposal, not a validated final node list.
+
+Evidence sources:
+https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/lion_metadata.pdf
+https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/node_metadata.pdf

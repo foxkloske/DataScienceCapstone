@@ -1,0 +1,4 @@
+# Additional build-only packages installed in the existing .venv-1 environment.
+# Serving uses the Python standard library. Existing GeoPandas/pandas are reused.
+tippecanoe==2.72.0
+pmtiles==3.8.2

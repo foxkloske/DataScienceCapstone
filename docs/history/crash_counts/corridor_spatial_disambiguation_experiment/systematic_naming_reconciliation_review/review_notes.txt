@@ -1,0 +1,56 @@
+Manual review only. No naming equivalencies have been approved or implemented.
+
+All 4,346 distinct names were compared with the 54 approved names, the full original
+accepted-name sets, and the retained ordinary-primary-name inventory. The initial
+full accepted-name fuzzy/facility screen reviewed 282 candidate strings, and the
+226 names without an exact ordinary-primary or accepted corridor match were inspected
+as well. Ordinary aliases were then verified separately from source metadata. The final complete classification file records every raw name, including
+one-observation names; fuzzy scores are review aids, never matching rules.
+
+Straightforward rows identify a distinctive existing physical corridor, including
+bridge decks and clear directional/truncated forms. Scope rows require decisions
+about ramps, service roads, airport connectors, walkways or collector/distributor
+roads. Ambiguous rows cannot support a unique facility identity from names alone.
+A scope label with several possible parents remains a scope AND identity decision.
+
+Potential counts are upper bounds, not confirmed automatic recoveries. Subtotals
+for different corridors can overlap where the same raw name has multiple proposed
+parents. Unique category totals and the grand total deduplicate observations.
+The three review categories are disjoint by reported-name key. Projected counts
+assume only the straightforward rows are approved and become unique accepted names;
+no spatial threshold, coordinate requirement, or tie rule is altered.
+
+The 1,691 existing accepted-name ambiguities are NOT new equivalency proposals.
+They remain unmatched due to missing coordinates and cannot be recovered through
+naming reconciliation alone while preserving the third experiment's ambiguity rule.
+
+Ordinary-exclusive counts use EXACT existing normalization of retained primary
+names and verified LION aliases, excluding all accepted or proposed corridor
+associations. Alias source metadata is restricted to retained ordinary row keys
+and SpecAddr blank/A/B/C; no new SAINT/ST or historical equivalencies are inferred.
+The no-identifiable-corridor total includes those ordinary-only names plus other
+unidentified/nonapproved facilities; it does not imply all names are unresolvable.
+
+Examples rejected as corridor-equivalencies: Bruckner Boulevard is not automatically
+Bruckner Expressway; Kosciuszko Street is not Kosciuszko Bridge; Sheridan Expressway,
+Willis Avenue Bridge and Washington Bridge are not approved corridors. Washington
+Bridge/181 Street is distinct from George Washington Bridge, so WASHINTON BRIDGE
+is only a low-confidence ambiguous review row, not a straightforward typo fix.
+I-278 traverses several named approved facilities, so I-278 E cannot select one.
+West Side Highway may refer to surface streets or the broader route; it is not
+blanket approval for Henry Hudson Parkway. Ordinary Conduit roads and parallel
+arterials are not proposed just because they are near a highway.
+
+Supporting primary sources consulted:
+https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml
+https://www.nyc.gov/html/dot/downloads/pdf/dot_bridgereport24.pdf
+https://www.dot.ny.gov/regional-offices/region11/projects/project-repository/gowanus/about.html
+https://www1.nyc.gov/assets/tlc/downloads/pdf/driver_education_study_guide.pdf
+https://www.dot.ny.gov/regional-offices/region11/projects/project-repository/three_bridges.html
+https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/jerome-avenue/draft-scope-of-work.pdf
+
+If every listed association is approved simultaneously, 872 scope cases and
+228 ambiguous cases still have multiple proposed IDs and no valid coordinates.
+The maximum assignable pool is therefore 7,954 before considering possible spatial
+ties, not the 9,054 candidate pool. Choosing a unique parent after manual review
+could change that bound; no such decision has been made here.

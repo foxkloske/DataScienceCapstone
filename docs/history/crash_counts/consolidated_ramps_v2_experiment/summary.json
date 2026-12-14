@@ -1,0 +1,18 @@
+{
+  "total_crashes": 637256,
+  "intersection_assignments": 275736,
+  "independent_street_assignments": 158078,
+  "independent_ramp_assignments": 583,
+  "independent_nonramp_assignments": 157495,
+  "independent_mixed_nearest_piece_assignments": 0,
+  "corridor_assignments": 74275,
+  "total_assigned": 508089,
+  "assignment_rate_percent": 79.73075184855067,
+  "total_unassigned": 129167,
+  "unassignment_rate_percent": 20.26924815144934,
+  "remaining_unassigned_street_only": 70822,
+  "new_ramp_name_assignments_within_50m": 581,
+  "address_assignments_changed_from_production": 0,
+  "intersection_assignments_unchanged": true,
+  "maximum_assignments_per_crash": 1
+}

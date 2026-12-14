@@ -1,0 +1,28 @@
+{
+  "v4_intersections": 41639,
+  "v5_intersections": 41596,
+  "additional_qualifying_intersections": 143,
+  "previous_intersections_removed": 186,
+  "net_change": -43,
+  "remaining_withheld_unresolved_nodes": 257,
+  "retained_nodes_with_other_unresolved_pairs": 186,
+  "remaining_unresolved_reasons_nodes_overlapping": {
+    "Physical verification required: unknown levels or virtual flag": 231,
+    "Unresolved roadway function": 26
+  },
+  "added_from_v4_withheld_1597": 143,
+  "v4_withheld_now_definitively_excluded": 1217,
+  "v4_withheld_still_unresolved": 237,
+  "previous_retained_nodes_with_changed_names_or_pairs": 105,
+  "physical_roadbed_verified_nodes": 2707,
+  "nonped_used_as_eligibility_filter": false,
+  "production_changed": false,
+  "removed_node_review_categories_disjoint": {
+    "Dedicated park access/circulation": 72,
+    "Dedicated airport circulation": 39,
+    "Named bridge/tunnel mainline": 31,
+    "Unresolved under v5": 19,
+    "Same-road continuations or aliases of the same physical unit": 19,
+    "Ramp/mainline connections without an ordinary street": 6
+  }
+}

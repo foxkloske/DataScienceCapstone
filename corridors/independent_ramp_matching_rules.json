@@ -1,0 +1,184 @@
+{
+  "maximum_distance_m": 50,
+  "tie_tolerance_m": 1e-06,
+  "rules": {
+    "BELT PARKWAY RAMP": {
+      "highway_families": [
+        "Belt"
+      ],
+      "normalized_lion_name_patterns": [
+        "BELT PARKWAY|BELT PKWY"
+      ]
+    },
+    "BRONX RIVER PARKWAY RAMP": {
+      "highway_families": [
+        "Bronx River Parkway"
+      ],
+      "normalized_lion_name_patterns": [
+        "BRONX RIVER PARKWAY|BRONX RIVR PARKWAY|BX RIVER PARKWAY|BRONX RIVER PKWY"
+      ]
+    },
+    "BROOKLYN QUEENS EXPRESSWAY RAMP": {
+      "highway_families": [
+        "BQE"
+      ],
+      "normalized_lion_name_patterns": [
+        "BROOKLYN QUEENS|\\bBQE\\b|\\bB Q (?:EAST|E)\\b"
+      ]
+    },
+    "BRUCKNER EXPRESSWAY RAMP": {
+      "highway_families": [
+        "Bruckner"
+      ],
+      "normalized_lion_name_patterns": [
+        "BRUCKNER"
+      ]
+    },
+    "BRUCKNER EXPY EXIT 8 B NB": {
+      "highway_families": [
+        "Bruckner"
+      ],
+      "normalized_lion_name_patterns": [
+        "BRUCKNER"
+      ]
+    },
+    "CROSS BRONX EXPY RAMP": {
+      "highway_families": [
+        "Cross Bronx",
+        "Throgs Neck"
+      ],
+      "normalized_lion_name_patterns": [
+        "CROSS BRONX|CROSS BX",
+        "THROGS NECK|THROGGS NECK"
+      ]
+    },
+    "FDR DRIVE RAMP": {
+      "highway_families": [
+        "FDR"
+      ],
+      "normalized_lion_name_patterns": [
+        "FRANKLIN D ROOSEVELT|\\bFDR\\b|\\bF D R\\b|ROOSEVELT DRIVE"
+      ]
+    },
+    "GOWANUS RAMP": {
+      "highway_families": [
+        "Gowanus"
+      ],
+      "normalized_lion_name_patterns": [
+        "GOWANUS"
+      ]
+    },
+    "GRAND CENTRAL PKWY EXIT 11 EB": {
+      "highway_families": [
+        "Grand Central"
+      ],
+      "normalized_lion_name_patterns": [
+        "GRAND CENTRAL|\\bGCP\\b|\\bG C P\\b"
+      ]
+    },
+    "HARLEM RIVER DRIVE EXIT 24 NB": {
+      "highway_families": [
+        "Harlem River Drive"
+      ],
+      "normalized_lion_name_patterns": [
+        "HARLEM RIVER DRIVE|HARLEM RIV DRIVE|HARLEM RIVER DR\\b"
+      ]
+    },
+    "HARLEM RIVER DRIVE RAMP": {
+      "highway_families": [
+        "Harlem River Drive"
+      ],
+      "normalized_lion_name_patterns": [
+        "HARLEM RIVER DRIVE|HARLEM RIV DRIVE|HARLEM RIVER DR\\b"
+      ]
+    },
+    "HENRY HUDSON PARKWAY RAMP": {
+      "highway_families": [
+        "Henry Hudson"
+      ],
+      "normalized_lion_name_patterns": [
+        "HENRY HUDSON"
+      ]
+    },
+    "HUTCHINSON RIVER PARKWAY RAMP": {
+      "highway_families": [
+        "Hutchinson River"
+      ],
+      "normalized_lion_name_patterns": [
+        "HUTCHINSON|HUTCHIN"
+      ]
+    },
+    "KOREAN WAR VETS PARKWAY RAMP": {
+      "highway_families": [
+        "Korean War"
+      ],
+      "normalized_lion_name_patterns": [
+        "KOREAN WAR|KOREAN VETS"
+      ]
+    },
+    "MAJOR DEEGAN EXPRESSWAY RAMP": {
+      "highway_families": [
+        "Major Deegan"
+      ],
+      "normalized_lion_name_patterns": [
+        "(?:MAJOR|MJR) DEEGAN"
+      ]
+    },
+    "MOSHOLU PARKWAY RAMP": {
+      "highway_families": [
+        "Mosholu"
+      ],
+      "normalized_lion_name_patterns": [
+        "MOSHOLU PARKWAY|MOSHOLU PKWY"
+      ]
+    },
+    "NEW ENGLAND THRUWAY RAMP": {
+      "highway_families": [
+        "New England Thruway"
+      ],
+      "normalized_lion_name_patterns": [
+        "NEW ENGLAND|NEW ENGLND"
+      ]
+    },
+    "PROSPECT EXPRESSWAY RAMP": {
+      "highway_families": [
+        "Prospect Expressway"
+      ],
+      "normalized_lion_name_patterns": [
+        "PROSPECT EXPRESSWAY|PROSPECT EXPY|PROSPECT EP\\b"
+      ]
+    },
+    "SI EXPY WEST EX RAMP": {
+      "highway_families": [
+        "Staten Island Expressway"
+      ],
+      "normalized_lion_name_patterns": [
+        "STATEN (?:ISLAND|IS) (?:EXPRESSWAY|EXPY)|\\bSIE\\b|\\bSI EXP"
+      ]
+    },
+    "STATEN ISLAND EXPRESSWAY RAMP": {
+      "highway_families": [
+        "Staten Island Expressway"
+      ],
+      "normalized_lion_name_patterns": [
+        "STATEN (?:ISLAND|IS) (?:EXPRESSWAY|EXPY)|\\bSIE\\b|\\bSI EXP"
+      ]
+    },
+    "THROGS NECK EXPY RAMP": {
+      "highway_families": [
+        "Throgs Neck"
+      ],
+      "normalized_lion_name_patterns": [
+        "THROGS NECK|THROGGS NECK"
+      ]
+    },
+    "WEST SHORE EXPRESSWAY RAMP": {
+      "highway_families": [
+        "West Shore"
+      ],
+      "normalized_lion_name_patterns": [
+        "WEST SHORE"
+      ]
+    }
+  }
+}

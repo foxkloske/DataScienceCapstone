@@ -1,0 +1,20 @@
+{
+  "v3_intersections": 39402,
+  "v3_withheld_unresolved_nodes": 3834,
+  "additional_intersections_recovered": 2237,
+  "v4_intersections": 41639,
+  "remaining_withheld_unresolved_nodes": 1597,
+  "recovered_nodes_with_faux_chain_evidence": 169,
+  "recovered_nodes_with_physical_stretch_evidence": 1986,
+  "recovered_nodes_with_direct_physical_evidence": 110,
+  "remaining_withheld_nodes_with_role_uncertainty": 1372,
+  "third_avenue_24_street_recovered": true,
+  "test_case_physical_nodeids": [
+    14595
+  ],
+  "parent_roadway_framework": "geographic_framework_ramps_v2",
+  "parent_intersection_framework": "geographic_framework_intersections_v3",
+  "no_proximity_or_same_name_only_inference": true,
+  "production_changed": false,
+  "recovered_nodes_with_other_unresolved_pairs": 97
+}

@@ -1,0 +1,164 @@
+{
+  "ApprovalStatus": "User-approved Table 1 only; NOT activated in matching",
+  "ApprovalDateLocal": "2026-12-11",
+  "SourceTable": "systematic_naming_reconciliation_review/1_straightforward_equivalencies.csv",
+  "Normalization": "Existing CrashCountProcessing.normalize_name, unchanged",
+  "RawApprovedNames": 20,
+  "NormalizedApprovedKeys": 19,
+  "PotentialStreetOnlyCrashesAtReview": 4952,
+  "AdditionalCorridorNames": {
+    "FDR DRIVE SOUTH": {
+      "CorridorID": "COR018",
+      "ApprovedCorridorName": "FRANKLIN D ROOSEVELT DRIVE",
+      "ApprovedReportedNames": [
+        "FDR DRIVE SOUTH",
+        "FDR Dr S"
+      ],
+      "UnmatchedCrashesAtReview": 2
+    },
+    "GOWANUS EXPRESSWAY BQE": {
+      "CorridorID": "COR021",
+      "ApprovedCorridorName": "GOWANUS EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "GOWANUS EXPY (BQE)"
+      ],
+      "UnmatchedCrashesAtReview": 1106
+    },
+    "HARLEM RIVER DRIVE NORTH": {
+      "CorridorID": "COR023",
+      "ApprovedCorridorName": "HARLEM RIVER DRIVE",
+      "ApprovedReportedNames": [
+        "Harlem River Dr N"
+      ],
+      "UnmatchedCrashesAtReview": 1
+    },
+    "I 495 EAST": {
+      "CorridorID": "COR033",
+      "ApprovedCorridorName": "LONG ISLAND EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "I-495 E"
+      ],
+      "UnmatchedCrashesAtReview": 1
+    },
+    "JACKIE ROBINSON PARKWAY NORTH": {
+      "CorridorID": "COR029",
+      "ApprovedCorridorName": "JACKIE ROBINSON PARKWAY",
+      "ApprovedReportedNames": [
+        "Jackie Robinson Pkwy N"
+      ],
+      "UnmatchedCrashesAtReview": 1
+    },
+    "MANHATTAN BRIDGE LOWER": {
+      "CorridorID": "COR035",
+      "ApprovedCorridorName": "MANHATTAN BRIDGE",
+      "ApprovedReportedNames": [
+        "MANHATTAN BR LOWER"
+      ],
+      "UnmatchedCrashesAtReview": 73
+    },
+    "MANHATTAN BRIDGE UPPER": {
+      "CorridorID": "COR035",
+      "ApprovedCorridorName": "MANHATTAN BRIDGE",
+      "ApprovedReportedNames": [
+        "MANHATTAN BR UPPER"
+      ],
+      "UnmatchedCrashesAtReview": 170
+    },
+    "PROSPECT EXPRESSWAY EAST": {
+      "CorridorID": "COR042",
+      "ApprovedCorridorName": "PROSPECT EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "PROSPECT EXPRESSWAY EAST"
+      ],
+      "UnmatchedCrashesAtReview": 345
+    },
+    "QUEENSBORO BRIDGE LOWER": {
+      "CorridorID": "COR016",
+      "ApprovedCorridorName": "ED KOCH QUEENSBORO BRIDGE",
+      "ApprovedReportedNames": [
+        "QUEENSBORO BRIDGE LOWER"
+      ],
+      "UnmatchedCrashesAtReview": 153
+    },
+    "QUEENSBORO BRIDGE OUTER": {
+      "CorridorID": "COR016",
+      "ApprovedCorridorName": "ED KOCH QUEENSBORO BRIDGE",
+      "ApprovedReportedNames": [
+        "QUEENSBORO BRIDGE OUTER"
+      ],
+      "UnmatchedCrashesAtReview": 9
+    },
+    "QUEENSBORO BRIDGE OUTER ROADWAY": {
+      "CorridorID": "COR016",
+      "ApprovedCorridorName": "ED KOCH QUEENSBORO BRIDGE",
+      "ApprovedReportedNames": [
+        "QUEENSBORO BRIDGE OUTER ROADWAY"
+      ],
+      "UnmatchedCrashesAtReview": 7
+    },
+    "QUEENSBORO BRIDGE UPPER": {
+      "CorridorID": "COR016",
+      "ApprovedCorridorName": "ED KOCH QUEENSBORO BRIDGE",
+      "ApprovedReportedNames": [
+        "QUEENSBORO BRIDGE UPPER"
+      ],
+      "UnmatchedCrashesAtReview": 157
+    },
+    "QUEENSBORO BRIDGE UPPER ROADWAY": {
+      "CorridorID": "COR016",
+      "ApprovedCorridorName": "ED KOCH QUEENSBORO BRIDGE",
+      "ApprovedReportedNames": [
+        "QUEENSBORO BRIDGE UPPER ROADWAY"
+      ],
+      "UnmatchedCrashesAtReview": 90
+    },
+    "STATEN ISLAND EXPRESSWAY WESTBO": {
+      "CorridorID": "COR046",
+      "ApprovedCorridorName": "STATEN ISLAND EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "STATEN ISLAND EXPRESSWAY (WESTBO"
+      ],
+      "UnmatchedCrashesAtReview": 1
+    },
+    "VAN WYCK EXPRESSWAY NORTH": {
+      "CorridorID": "COR049",
+      "ApprovedCorridorName": "VAN WYCK EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "Van Wyck Expy N"
+      ],
+      "UnmatchedCrashesAtReview": 3
+    },
+    "VERRAZANO BRIDGE LOWER": {
+      "CorridorID": "COR050",
+      "ApprovedCorridorName": "VERRAZZANO BRIDGE",
+      "ApprovedReportedNames": [
+        "VERRAZANO BRIDGE LOWER"
+      ],
+      "UnmatchedCrashesAtReview": 568
+    },
+    "VERRAZANO BRIDGE UPPER": {
+      "CorridorID": "COR050",
+      "ApprovedCorridorName": "VERRAZZANO BRIDGE",
+      "ApprovedReportedNames": [
+        "VERRAZANO BRIDGE UPPER"
+      ],
+      "UnmatchedCrashesAtReview": 1668
+    },
+    "WILLIAMSBURG BRIDGE INNER ROADWA": {
+      "CorridorID": "COR054",
+      "ApprovedCorridorName": "WILLIAMSBURG BRIDGE",
+      "ApprovedReportedNames": [
+        "WILLIAMSBURG BRIDGE INNER ROADWA"
+      ],
+      "UnmatchedCrashesAtReview": 246
+    },
+    "WILLIAMSBURG BRIDGE OUTER ROADWA": {
+      "CorridorID": "COR054",
+      "ApprovedCorridorName": "WILLIAMSBURG BRIDGE",
+      "ApprovedReportedNames": [
+        "WILLIAMSBURG BRIDGE OUTER ROADWA"
+      ],
+      "UnmatchedCrashesAtReview": 351
+    }
+  }
+}

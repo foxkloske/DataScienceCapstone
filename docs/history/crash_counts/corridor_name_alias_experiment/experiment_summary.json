@@ -1,0 +1,51 @@
+{
+  "comparisons": [
+    {
+      "baseline": "original_nearest_first",
+      "total_crashes": 637256,
+      "baseline_corridor_assignments": 53208,
+      "revised_corridor_assignments": 46761,
+      "net_corridor_change": -6447,
+      "newly_matched": 13743,
+      "newly_matched_valid_coordinates": 3951,
+      "newly_matched_without_valid_coordinates": 9792,
+      "lost_matches": 20190,
+      "lost_due_to_name_ambiguity": 20190,
+      "changed_corridorids": 0,
+      "revised_ambiguous_observations": 25787,
+      "baseline_overall_assigned": 486441,
+      "revised_overall_assigned": 479994,
+      "baseline_overall_assignment_percent": 76.33368693272405,
+      "revised_overall_assignment_percent": 75.32200559900573,
+      "overall_percentage_point_change": -1.0116813337183173
+    },
+    {
+      "baseline": "first_name_only_experiment",
+      "total_crashes": 637256,
+      "baseline_corridor_assignments": 58677,
+      "revised_corridor_assignments": 46761,
+      "net_corridor_change": -11916,
+      "newly_matched": 12142,
+      "newly_matched_valid_coordinates": 8085,
+      "newly_matched_without_valid_coordinates": 4057,
+      "lost_matches": 24058,
+      "lost_due_to_name_ambiguity": 24058,
+      "changed_corridorids": 0,
+      "revised_ambiguous_observations": 25787,
+      "baseline_overall_assigned": 491910,
+      "revised_overall_assigned": 479994,
+      "baseline_overall_assignment_percent": 77.19189776165308,
+      "revised_overall_assignment_percent": 75.32200559900573,
+      "overall_percentage_point_change": -1.8698921626473464
+    }
+  ],
+  "NODEID_assignments_unchanged": 275736,
+  "GenericID_assignments_unchanged": 157497,
+  "original_audit_columns_unchanged": true,
+  "corridor_definitions_unchanged": 54,
+  "normalized_names_shared_by_multiple_corridors": 77,
+  "ambiguous_observations_valid_coordinates": 22560,
+  "ambiguous_observations_without_valid_coordinates": 3227,
+  "revised_total_unassigned": 157262,
+  "method": "Exact production corridor_names sets and normalize_name; no added names, proximity, or coordinate requirement. Unique ID only."
+}

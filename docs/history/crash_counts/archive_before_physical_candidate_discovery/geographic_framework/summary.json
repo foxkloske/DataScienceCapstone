@@ -1,0 +1,12 @@
+{
+  "intersection_count": 41869,
+  "withheld_unresolved_nodes": 293,
+  "retained_nodes_with_other_unresolved_pairs": 214,
+  "physical_roadbed_verified_nodes": 2770,
+  "version": "retained-v2-physical-pairs",
+  "builder": "BuildIntersections.py",
+  "street_framework": "geographic_framework_ramps_v2/geographic_framework.gpkg",
+  "location_name_exclusions": false,
+  "NonPed_restriction": false,
+  "method": "Ordinary/ordinary distinct streets or ramp/ordinary; compatible known levels, otherwise verified physical roadbeds and bounded topology links. No mainline interchanges, continuations, or known grade conflicts."
+}

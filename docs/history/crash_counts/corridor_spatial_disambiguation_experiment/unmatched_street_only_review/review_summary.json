@@ -1,0 +1,11 @@
+{
+  "unmatched_street_only_crashes": 76355,
+  "unique_reported_names": 4346,
+  "valid_coordinates": 63681,
+  "without_valid_coordinates": 12674,
+  "no_accepted_name_match": 74664,
+  "already_accepted_but_ambiguous": 1691,
+  "manual_review_proposal_groups": 51,
+  "proposed_name_observations_upper_bound": 8552,
+  "note": "Proposals are not approved aliases. Counts aggregate reported formatting variants only under EXISTING normalization. Potential counts are upper bounds conditional on review, not automatic recoveries. Ramp/deck/direction inclusion requires policy approval. Ordinary road names outside corridor scope are not assigned by similarity."
+}
