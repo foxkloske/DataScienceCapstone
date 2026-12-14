@@ -1,10 +1,10 @@
 {
-  "ApprovalStatus": "User-approved Table 1 only; NOT activated in matching",
+  "ApprovalStatus": "Approved Table 1 and four explicit current-API compatibility additions; active in production",
   "ApprovalDateLocal": "2026-12-11",
   "SourceTable": "systematic_naming_reconciliation_review/1_straightforward_equivalencies.csv",
   "Normalization": "Existing CrashCountProcessing.normalize_name, unchanged",
-  "RawApprovedNames": 20,
-  "NormalizedApprovedKeys": 19,
+  "RawApprovedNames": 24,
+  "NormalizedApprovedKeys": 23,
   "PotentialStreetOnlyCrashesAtReview": 4952,
   "AdditionalCorridorNames": {
     "FDR DRIVE SOUTH": {
@@ -159,6 +159,38 @@
         "WILLIAMSBURG BRIDGE OUTER ROADWA"
       ],
       "UnmatchedCrashesAtReview": 351
+    },
+    "WILLIAMSBURG BRIDGE INNER ROADWAY": {
+      "CorridorID": "COR054",
+      "ApprovedCorridorName": "WILLIAMSBURG BRIDGE",
+      "ApprovedReportedNames": [
+        "WILLIAMSBURG BRIDGE INNER ROADWAY"
+      ],
+      "Approval": "Explicit current-API production migration approval"
+    },
+    "WILLIAMSBURG BRIDGE OUTER ROADWAY": {
+      "CorridorID": "COR054",
+      "ApprovedCorridorName": "WILLIAMSBURG BRIDGE",
+      "ApprovedReportedNames": [
+        "WILLIAMSBURG BRIDGE OUTER ROADWAY"
+      ],
+      "Approval": "Explicit current-API production migration approval"
+    },
+    "STATEN ISLAND EXPRESSWAY WESTBOUND": {
+      "CorridorID": "COR046",
+      "ApprovedCorridorName": "STATEN ISLAND EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "STATEN ISLAND EXPY WB"
+      ],
+      "Approval": "Explicit current-API production migration approval"
+    },
+    "VAN WYCK EXPRESSWAY NORTHBOUND": {
+      "CorridorID": "COR049",
+      "ApprovedCorridorName": "VAN WYCK EXPRESSWAY",
+      "ApprovedReportedNames": [
+        "VAN WYCK EXPRESSWAY NB"
+      ],
+      "Approval": "Explicit current-API production migration approval"
     }
   }
 }

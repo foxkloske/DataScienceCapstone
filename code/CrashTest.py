@@ -1,14 +1,24 @@
 # Authoritative entry point for NYPD crash assignment, January 1, 2020 onward.
 # Run from the project root:
-# .venv-1/bin/python DataScienceCapstone/code/CrashTest.py
+# .venv-1/bin/python DataScienceCapstone/code/CrashTest.py --use-snapshot
 # This script never renders a map or reads experimental assignment results.
 from CrashCountProcessing import (
     load_crashes, load_processed_network, assign_crashes, save_production_results
 )
 
-# 1. Load original API observations from the saved snapshot. This keeps reruns
-# reproducible. A download occurs only if the snapshot does not exist.
-crashes = load_crashes()
+import argparse
+from pathlib import Path
+from CrashSnapshot import retrieve_snapshot
+parser = argparse.ArgumentParser(description='Assign crashes from an explicitly selected fixed snapshot.')
+mode = parser.add_mutually_exclusive_group(required=True)
+mode.add_argument('--use-snapshot', action='store_true', help='Acknowledge and reuse saved dates/version; no API request.')
+mode.add_argument('--download', action='store_true', help='Retrieve a new bounded snapshot; refuses existing files.')
+parser.add_argument('--end-date', help='Required exclusive date bound when downloading, e.g. 2026-06-12')
+args = parser.parse_args()
+if args.download:
+    if not args.end_date:parser.error('--download requires --end-date')
+    retrieve_snapshot(Path(__file__).resolve().parent / 'crash_counts', end_date_exclusive=args.end_date)
+crashes = load_crashes(use_snapshot=True)
 print('\nInput location categories:')
 print(crashes.category.value_counts().to_string())
 

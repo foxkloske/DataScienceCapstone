@@ -27,16 +27,32 @@
 </header>
 <span id="status" class="visually-hidden" role="status">Loading…</span>
 <main id="map" aria-label="Interactive NYC mobility friction map"></main>
-<div class="legend"><b>Assigned crash-count percentile</b><br>
-Calculated separately for streets, corridors and intersections.<br>
+<aside class="dashboard-panel" aria-label="Map dashboard">
+<fieldset class="dataset-control">
+  <legend>Color map by</legend>
+  <label><input type="radio" name="map-dataset" value="Crash" checked> Motor Vehicle Crashes</label>
+  <label><input type="radio" name="map-dataset" value="Parking"> Parking Violations</label>
+  <label><input type="radio" name="map-dataset" value="Service"> 311 Complaints</label>
+</fieldset>
+<div class="period-control" id="period-control">
+  <label for="start-year">Period: <output id="selected-period" for="start-year">2020–2026</output></label>
+  <input id="start-year" type="range" min="2020" max="2026" step="1" value="2020" list="start-year-ticks" aria-label="Starting year" aria-valuetext="2020 through 2026">
+  <datalist id="start-year-ticks"><option value="2020"></option><option value="2021"></option><option value="2022"></option><option value="2023"></option><option value="2024"></option><option value="2025"></option><option value="2026"></option></datalist>
+  <div class="period-endpoints" aria-hidden="true"><span>2020</span><span>2026</span></div>
+  <div id="period-status" class="period-status" role="status" aria-live="polite"></div>
+</div>
+<section class="legend" aria-label="Motor Vehicle Crashes color legend">
+<b id="legend-title">Motor Vehicle Crashes — count percentile</b><br>
 <span style="color:#e51f1f">■</span> 75–100th percentile<br>
 <span style="color:#f2a134">■</span> 50–&lt;75th percentile<br>
 <span style="color:#f7e379">■</span> 25–&lt;50th percentile<br>
 <span style="color:#bbdb44">■</span> 0–&lt;25th percentile<br>
-<span style="color:#44ce1b">■</span> Zero assigned crashes<br>
+<span style="color:#44ce1b">■</span> Zero recorded observations (not ranked)<br>
+<span id="legend-parking-corridors" hidden><span style="color:#999999">■</span> Not measured (corridors)<br></span>
 <span style="color:#999999">■</span> Missing geographic ID<br>
-<small>Only positive counts are ranked. Colors are not traffic-adjusted risk.<br>Click a feature to inspect its identifiers.</small>
-</div>
+<small>Percentiles are calculated separately by geographic unit type, excluding zero-count units. Colors show counts, not exposure-adjusted risk.<br>Hover over a feature to inspect its analytical counts.</small>
+</section>
+</aside>
 <noscript>JavaScript and WebGL are required to view this prototype.</noscript>
 </body>
 </html>

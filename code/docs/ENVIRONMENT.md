@@ -8,7 +8,7 @@ To recreate an environment from the workspace directory:
 ```sh
 python3.14 -m venv .venv-recreated
 .venv-recreated/bin/python -m pip install -r DataScienceCapstone/code/requirements-lock.txt
-.venv-recreated/bin/python DataScienceCapstone/code/RunPipeline.py
+.venv-recreated/bin/python DataScienceCapstone/code/RunPipeline.py --use-crash-snapshot
 ```
 
 Installation requires package availability and compatible platform wheels. The lock file is a version snapshot, not a wheel archive or hash-locked installer. Pyogrio/GDAL and PyProj/PROJ provide geospatial I/O and CRS support. The preserved existing environment remains the tested installation; a fresh installation has not been attempted.

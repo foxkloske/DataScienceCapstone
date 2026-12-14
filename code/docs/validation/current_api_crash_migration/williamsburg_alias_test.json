@@ -1,0 +1,389 @@
+{
+  "affected_unmatched": 598,
+  "additional_assignments": 598,
+  "by_reported_name": {
+    "WILLIAMSBURG BRIDGE INNER ROADWAY": 246,
+    "WILLIAMSBURG BRIDGE OUTER ROADWAY": 352
+  },
+  "Williamsburg_before": 63,
+  "Williamsburg_after": 661,
+  "previous_overall": {
+    "total_crashes": 638009,
+    "intersection_assignments": 268705,
+    "independent_street_assignments": 158334,
+    "independent_ramp_assignments": 587,
+    "independent_nonramp_assignments": 157747,
+    "independent_mixed_nearest_piece_assignments": 0,
+    "corridor_assignments": 78580,
+    "total_assigned": 505619,
+    "assignment_rate_percent": 79.24950901946525,
+    "total_unassigned": 132390,
+    "unassignment_rate_percent": 20.750490980534757,
+    "remaining_unassigned_street_only": 71458,
+    "new_ramp_name_assignments_within_50m": 585
+  },
+  "revised_overall": {
+    "total_crashes": 638009,
+    "intersection_assignments": 268705,
+    "independent_street_assignments": 158334,
+    "independent_ramp_assignments": 587,
+    "independent_nonramp_assignments": 157747,
+    "independent_mixed_nearest_piece_assignments": 0,
+    "corridor_assignments": 79178,
+    "total_assigned": 506217,
+    "assignment_rate_percent": 79.34323810479162,
+    "total_unassigned": 131792,
+    "unassignment_rate_percent": 20.656761895208376,
+    "remaining_unassigned_street_only": 70860,
+    "new_ramp_name_assignments_within_50m": 585
+  },
+  "other_candidates": [
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY RAMP",
+      "unmatched_observations": 387,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY RAMP",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPRESSWAY NB EXIT 10",
+      "unmatched_observations": 3,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND EXIT 10",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY SR",
+      "unmatched_observations": 3,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SR",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB EXIT 9",
+      "unmatched_observations": 3,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT 9",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB EXIT 7 S",
+      "unmatched_observations": 2,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT 7 SOUTH",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPRESSWAY NB EXIT 4",
+      "unmatched_observations": 2,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND EXIT 4",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY SB EXIT RAMP",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT RAMP",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB ENTRANCE  A",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND ENTRANCE A",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPY NB ENTRANCE N CO AVE",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND ENTRANCE NORTH CO AVENUE",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "STATEN ISLAND EXPY WB",
+      "unmatched_observations": 1,
+      "CorridorID": "COR046",
+      "corridor_name": "STATEN ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "STATEN ISLAND EXPRESSWAY WESTBO",
+      "normalized_reported_name": "STATEN ISLAND EXPRESSWAY WESTBOUND",
+      "review_classification": "Token completion only"
+    },
+    {
+      "reported_name": "PROSPECT EXPRESSWAY EB EXIT 6",
+      "unmatched_observations": 1,
+      "CorridorID": "COR042",
+      "corridor_name": "PROSPECT EXPRESSWAY",
+      "accepted_truncated_alias": "PROSPECT EXPRESSWAY EAST",
+      "normalized_reported_name": "PROSPECT EXPRESSWAY EASTBOUND EXIT 6",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY NB EXIT 7 N",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY NORTHBOUND EXIT 7 NORTH",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "Horace harding expressway service road",
+      "unmatched_observations": 1,
+      "CorridorID": "COR033",
+      "corridor_name": "LONG ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "HORACE HARDING EXPRE",
+      "normalized_reported_name": "HORACE HARDING EXPRESSWAY SERVICE ROAD",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB EXIT 5",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT 5",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB EXIT 6",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT 6",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "CROSS ISLAND PKWY NB EN 164 ST",
+      "unmatched_observations": 1,
+      "CorridorID": "COR014",
+      "corridor_name": "CROSS ISLAND PARKWAY",
+      "accepted_truncated_alias": "CROSS ISLAND PARKWAY NORTH",
+      "normalized_reported_name": "CROSS ISLAND PARKWAY NORTHBOUND EN 164 STREET",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "STATEN ISLAND EXPY WB EXIT 10",
+      "unmatched_observations": 1,
+      "CorridorID": "COR046",
+      "corridor_name": "STATEN ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "STATEN ISLAND EXPRESSWAY WESTBO",
+      "normalized_reported_name": "STATEN ISLAND EXPRESSWAY WESTBOUND EXIT 10",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPY NB ENTRANCE ROCK B",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND ENTRANCE ROCK B",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY NB EXIT 3",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY NORTHBOUND EXIT 3",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPY NB ENTRANCE LIBE AVE",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND ENTRANCE LIBE AVENUE",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "STATEN ISLAND EXPWY WB ET 5",
+      "unmatched_observations": 1,
+      "CorridorID": "COR046",
+      "corridor_name": "STATEN ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "STATEN ISLAND EXPRESSWAY WESTBO",
+      "normalized_reported_name": "STATEN ISLAND EXPRESSWAY WESTBOUND ET 5",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPWY SB ET 6",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND ET 6",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "CROSS BRONX EXPY SB EXIT 1 A",
+      "unmatched_observations": 1,
+      "CorridorID": "COR013",
+      "corridor_name": "CROSS BRONX EXPRESSWAY",
+      "accepted_truncated_alias": "CROSS BRONX EXPRESSWAY SOUTH",
+      "normalized_reported_name": "CROSS BRONX EXPRESSWAY SOUTHBOUND EXIT 1 A",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "HORACE HARDING EXPRESSWAY SR N",
+      "unmatched_observations": 1,
+      "CorridorID": "COR033",
+      "corridor_name": "LONG ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "HORACE HARDING EXPRE",
+      "normalized_reported_name": "HORACE HARDING EXPRESSWAY SR NORTH",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPY NB EXIT 12 B",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND EXIT 12 B",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY SR SB",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SR SOUTHBOUND",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY N/B RAMP",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY NORTH B RAMP",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPRESSWAY RAMP N/B",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY RAMP NORTH B",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "STATEN ISLAND EXPY WB EXIT 7",
+      "unmatched_observations": 1,
+      "CorridorID": "COR046",
+      "corridor_name": "STATEN ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "STATEN ISLAND EXPRESSWAY WESTBO",
+      "normalized_reported_name": "STATEN ISLAND EXPRESSWAY WESTBOUND EXIT 7",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "CROSS BRONX EXPY NB ENTRANCE C AVE",
+      "unmatched_observations": 1,
+      "CorridorID": "COR013",
+      "corridor_name": "CROSS BRONX EXPRESSWAY",
+      "accepted_truncated_alias": "CROSS BRONX EXPRESSWAY NORTH",
+      "normalized_reported_name": "CROSS BRONX EXPRESSWAY NORTHBOUND ENTRANCE C AVENUE",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "Horace Harding expressway service road",
+      "unmatched_observations": 1,
+      "CorridorID": "COR033",
+      "corridor_name": "LONG ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "HORACE HARDING EXPRE",
+      "normalized_reported_name": "HORACE HARDING EXPRESSWAY SERVICE ROAD",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "HORACE HARDING EXPRESSWAY SR S",
+      "unmatched_observations": 1,
+      "CorridorID": "COR033",
+      "corridor_name": "LONG ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "HORACE HARDING EXPRE",
+      "normalized_reported_name": "HORACE HARDING EXPRESSWAY SR SOUTH",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "STATEN ISLAND EXPRESSWAY (WESTBOUND) MEDIAN",
+      "unmatched_observations": 1,
+      "CorridorID": "COR046",
+      "corridor_name": "STATEN ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "STATEN ISLAND EXPRESSWAY WESTBO",
+      "normalized_reported_name": "STATEN ISLAND EXPRESSWAY WESTBOUND MEDIAN",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPRESSWAY NB",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND",
+      "review_classification": "Token completion only"
+    },
+    {
+      "reported_name": "Horace Harding expressway east",
+      "unmatched_observations": 1,
+      "CorridorID": "COR033",
+      "corridor_name": "LONG ISLAND EXPRESSWAY",
+      "accepted_truncated_alias": "HORACE HARDING EXPRE",
+      "normalized_reported_name": "HORACE HARDING EXPRESSWAY EAST",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY NB EXIT 13",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY NORTHBOUND EXIT 13",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "MAJOR DEEGAN EXPY SB EXIT 3",
+      "unmatched_observations": 1,
+      "CorridorID": "COR034",
+      "corridor_name": "MAJOR DEEGAN EXPRESSWAY",
+      "accepted_truncated_alias": "MAJOR DEEGAN EXPRESS",
+      "normalized_reported_name": "MAJOR DEEGAN EXPRESSWAY SOUTHBOUND EXIT 3",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    },
+    {
+      "reported_name": "VAN WYCK EXPY NB ENTRANCE N SV RD",
+      "unmatched_observations": 1,
+      "CorridorID": "COR049",
+      "corridor_name": "VAN WYCK EXPRESSWAY",
+      "accepted_truncated_alias": "VAN WYCK EXPRESSWAY NORTH",
+      "normalized_reported_name": "VAN WYCK EXPRESSWAY NORTHBOUND ENTRANCE NORTH SV ROAD",
+      "review_classification": "Additional words: scope/naming review, not exact truncation alone"
+    }
+  ],
+  "candidate_screening": "Exact normalized prefix ending inside a word, minimum accepted-prefix length 20; candidates require manual approval; no fuzzy matching or word-boundary scope extensions",
+  "other_units_unchanged": true,
+  "only_corridor_stage_executed": true,
+  "outputs": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/assignment_replication/complete_williamsburg_alias_test",
+  "candidate_review_note": "Only two prefix hits are single-token completions; other hits also add words and must not be treated as confirmed truncation equivalencies. NORTH to NORTHBOUND may be directional wording rather than character truncation."
+}

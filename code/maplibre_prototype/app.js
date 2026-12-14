@@ -33,6 +33,17 @@
   const [[navWest, navSouth], [navEast, navNorth]] = config.navigationBounds;
   const navX = [(navWest + 180) / 360, (navEast + 180) / 360];
   const navY = [mercatorY(navNorth), mercatorY(navSouth)];
+  // Allow western features to move right past the dashboard, at every zoom.
+  // Cache the responsive panel footprint instead of measuring on each pan.
+  let dashboardInset=0;
+  const dashboard=document.querySelector('.dashboard-panel');
+  function measureDashboard() {
+    if(!dashboard)return;
+    const bounds=dashboard.getBoundingClientRect();
+    dashboardInset=bounds.right+bounds.left;
+  }
+  measureDashboard();
+  if(dashboard)new ResizeObserver(measureDashboard).observe(dashboard);
   function latitudeFromY(y) {return Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;}
   function clamp(value, minimum, maximum) {return Math.max(minimum, Math.min(maximum, value));}
   function constrainAxis(value, minimum, maximum, halfViewport) {
@@ -43,7 +54,11 @@
   }
   function clampNavigationCamera(next) {
     const worldSize = 512 * 2**next.zoom;
-    const x = constrainAxis((next.center.lng+180)/360, navX[0], navX[1], container.clientWidth/(2*worldSize));
+    const halfWidth=container.clientWidth/(2*worldSize);
+    const narrowBounds=navX[1]-navX[0]<=2*halfWidth;
+    const minimumX=narrowBounds?(navX[0]+navX[1])/2:navX[0]+halfWidth;
+    const maximumX=narrowBounds?(navX[0]+navX[1])/2:navX[1]-halfWidth;
+    const x=clamp((next.center.lng+180)/360, minimumX-dashboardInset/worldSize, maximumX);
     const y = constrainAxis(mercatorY(next.center.lat), navY[0], navY[1], container.clientHeight/(2*worldSize));
     // Public MapLibre camera hook: constrain pan, never add a zoom restriction.
     return {center:new maplibregl.LngLat(x*360-180, latitudeFromY(y))};
@@ -57,9 +72,9 @@
       {id:'water',type:'background',paint:{'background-color':'#b8e2f4'}},
       {id:'boroughs',source:'nyc','source-layer':'borough_land',type:'fill',paint:{'fill-color':'#DCDDD3','fill-opacity':1,'fill-antialias':false}},
       {id:'lion-background',source:'nyc','source-layer':'lion_background',type:'line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#c8c8c8','line-width':1,'line-opacity':.65}},
-      {id:'streets',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'GenericID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','CrashColor'],'line-width':width,'line-opacity':.75}},
-      {id:'corridors',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'CorridorID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','CrashColor'],'line-width':width,'line-opacity':.75}},
-      {id:'intersections',source:'nyc','source-layer':'intersections',type:'circle',layout:{visibility:'none'},paint:{'circle-color':['get','CrashColor'],'circle-radius':0,'circle-opacity':1,'circle-stroke-width':0}}
+      {id:'streets',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'GenericID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['coalesce',['feature-state','CrashColor'],'#999999'],'line-width':width,'line-opacity':.75}},
+      {id:'corridors',source:'nyc','source-layer':'roadways',type:'line',filter:['==',['get','AnalysisUnitType'],'CorridorID'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['coalesce',['feature-state','CrashColor'],'#999999'],'line-width':width,'line-opacity':.75}},
+      {id:'intersections',source:'nyc','source-layer':'intersections',type:'circle',layout:{visibility:'none'},paint:{'circle-color':['coalesce',['feature-state','CrashColor'],'#999999'],'circle-radius':0,'circle-opacity':1,'circle-stroke-width':0}}
     ]}
   });
   window.prototypeMap = map;
@@ -193,7 +208,7 @@
   map.on('load', () => {intersectionStyle();status.textContent='Viewport vector tiles · GPU rendering';document.title='NYC Mobility Frictions — ready';});
   map.on('zoom', () => {if(map.getLayer('intersections'))intersectionStyle();});
   map.on('error', event => {console.error(event.error);status.textContent='Map error: '+(event.error?.message||'see browser console');document.title='Map error — '+(event.error?.message||'unknown');});
-  // One shared hover popup; the existing lookup asset is fetched once AFTER
+  // One shared hover popup; each period lookup is fetched once AFTER
   // the map is usable. It never blocks viewport tile loading or the first view.
   const tooltip = new maplibregl.Popup({closeButton:false,closeOnClick:false,
     closeOnMove:false,focusAfterOpen:false,offset:10,maxWidth:'none',className:'analytical-tooltip'});
@@ -218,7 +233,94 @@
     NODEID:{fields:[['NODEID','Node ID:'],['IntersectingStreets','Intersecting streets:'],
       ['CrashCount','Assigned crashes:'],['CrashPercentileLabel','Intersection percentile:']],parking:nodeParking}
   };
-  let lookupTables, lookupPromise, lookupFailed=false;
+  let lookupTables, activeYear=null, selectedYear=2020, periodRequest=0, pendingPeriod;
+  const periodCache=new Map();
+  const yearSlider=document.getElementById('start-year');
+  const periodOutput=document.getElementById('selected-period');
+  const periodStatus=document.getElementById('period-status');
+  const periodControl=document.getElementById('period-control');
+  function previewPeriod() {
+    periodOutput.textContent=yearSlider.value+'–2026';
+    yearSlider.setAttribute('aria-valuetext',yearSlider.value+' through 2026');
+  }
+  yearSlider.addEventListener('input',previewPeriod);
+  // Native change fires on release/keyboard selection; input only previews.
+  yearSlider.addEventListener('change',()=>selectPeriod(Number(yearSlider.value)));
+  // Cache all three lookup colors per feature for the active period. Switching
+  // datasets changes only three paint expressions, never geometry or tiles.
+  let selectedDataset='Crash', colorFrame=0;
+  function updateDatasetLegend() {
+    const name={Crash:'Motor Vehicle Crashes',Parking:'Parking Violations',Service:'311 Complaints'}[selectedDataset];
+    document.getElementById('legend-title').textContent=name+' — count percentile';
+    document.querySelector('.legend').setAttribute('aria-label',name+' color legend');
+    document.getElementById('legend-parking-corridors').hidden=selectedDataset!=='Parking';
+  }
+  updateDatasetLegend();
+  const fieldIndices={};
+  function applyDatasetColors() {
+    if(!map.getLayer('streets'))return;
+    const expression=['case',['==',['feature-state','AnalyticalPeriod'],String(activeYear)],
+      ['coalesce',['feature-state',selectedDataset+'Color'],'#999999'],'#999999'];
+    map.setPaintProperty('streets','line-color',expression);
+    map.setPaintProperty('corridors','line-color',selectedDataset==='Parking'?'#999999':expression);
+    map.setPaintProperty('intersections','circle-color',expression);
+  }
+  function populateFeatureColors() {
+    colorFrame=0;
+    if(!lookupTables||!mapReady)return;
+    let updated=0;
+    for(const sourceLayer of ['roadways','intersections']) {
+      const seen=new Set(); // A feature may occur in several loaded tile fragments.
+      for(const feature of map.querySourceFeatures('nyc',{sourceLayer})) {
+        const id=feature.id;
+        if(id==null||seen.has(id))continue;
+        seen.add(id);
+        // Native state is authoritative: an ID seen previously may now belong
+        // to a tile restored from cache, or its state may have been discarded.
+        const target={source:'nyc',sourceLayer,id};
+        const current=map.getFeatureState(target);
+        if(current.AnalyticalPeriod===String(activeYear)&&
+          ['CrashColor','ParkingColor','ServiceColor'].every(key=>current[key]!==undefined))continue;
+        const properties=feature.properties;
+        const identifier=sourceLayer==='intersections'?'NODEID':
+          properties.AnalysisUnitType==='CorridorID'?'CorridorID':'GenericID';
+        const key=identifier==='CorridorID'?String(properties.CorridorID):
+          identifier==='GenericID'&&(!properties.GenericID||Number(properties.GenericID)<=0)?
+          'missing:'+String(properties.SegmentID??'').trim():String(Number(properties[identifier]));
+        const table=lookupTables[identifier],record=table?.rows[key];
+        const indices=fieldIndices[identifier]??=Object.fromEntries(table.fields.map((name,i)=>[name,i]));
+        const state={AnalyticalPeriod:String(activeYear)};
+        for(const dataset of ['Crash','Parking','Service']) {
+          state[dataset+'Color']=dataset==='Parking'&&identifier==='CorridorID'?'#999999':
+            record?record[indices[dataset+'Color']]??'#999999':'#999999';
+        }
+        map.setFeatureState(target,state);updated++;
+      }
+    }
+    return updated;
+  }
+  function scheduleFeatureColors() {
+    if(lookupTables&&mapReady&&!colorFrame)colorFrame=requestAnimationFrame(populateFeatureColors);
+  }
+  map.on('sourcedata',event=>{
+    // This MapLibre version omits sourceDataType on ordinary tile-load events.
+    if(event.sourceId==='nyc')scheduleFeatureColors();
+  });
+  // Cached tiles can become queryable without a source content event. Check
+  // loaded tiles after navigation and once settled, never on every move/render.
+  // Matching native state is skipped, so these passes do not recolor old units.
+  map.on('moveend',scheduleFeatureColors);
+  map.on('idle',scheduleFeatureColors);
+  map.once('load',()=>{applyDatasetColors();loadLookups();scheduleFeatureColors();});
+  document.querySelectorAll('input[name="map-dataset"]').forEach(input=>{
+    input.addEventListener('change',()=>{
+      if(!input.checked)return;
+      selectedDataset=input.value;updateDatasetLegend();applyDatasetColors();
+      loadLookups();
+      scheduleFeatureColors();
+    });
+  });
+
   let pointerInside=false, pointerPoint, activeFeature, activeKey, contentKey;
   let hoverFrame=0, lastQueryPoint, mapReady=false;
   function hideHover() {
@@ -258,23 +360,116 @@
         th.colSpan=2;th.textContent=title;tr.appendChild(th);element.appendChild(tr);
         positive.forEach(([field,label])=>row(label+':',properties[field]));
       }
-      tooltipFormats[identifier].fields.forEach(([field,label])=>row(label,properties[field]));
-      section('Parking violations — FY2020–2027',tooltipFormats[identifier].parking);
-      section('311 service requests — 2020 onward',serviceCategories);
+      if(identifier==='GenericID'||identifier==='NODEID'||identifier==='CorridorID') {
+        element.className='street-tooltip';
+        // All geographic units share the compact layout. Display names never
+        // change matching or IDs; corridors omit parking categories.
+        function streetLine(text,className='') {
+          const tr=document.createElement('tr'),td=document.createElement('td');
+          td.textContent=text;td.className=className;tr.appendChild(td);element.appendChild(tr);
+        }
+        function streetSection(title,categories) {
+          const positive=categories.filter(([field])=>Number(properties[field])>0);
+          if(!positive.length)return;
+          const prefix=title==='Parking Violations'?'Parking':'Service';
+          const value=String(properties[prefix+'PercentileLabel']);
+          const number=Number(value),lastTwo=number%100,last=number%10;
+          const suffix=!Number.isInteger(number)||(lastTwo>=11&&lastTwo<=13)?'th':last===1?'st':last===2?'nd':last===3?'rd':'th';
+          streetLine(title+': '+properties[prefix+'Total']+' ('+value+suffix+' percentile)','street-tooltip-section');
+          positive.forEach(([field,label])=>streetLine(label+': '+properties[field],'street-tooltip-item'));
+        }
+        const label=String(properties.CrashPercentileLabel??'');
+        const percentile=Number(label);
+        let rank=label;
+        if(label.trim()!==''&&Number.isFinite(percentile)) {
+          const lastTwo=percentile%100,last=percentile%10;
+          const suffix=!Number.isInteger(percentile)||(lastTwo>=11&&lastTwo<=13)?'th':
+            last===1?'st':last===2?'nd':last===3?'rd':'th';
+          rank=label+suffix+' percentile';
+        }
+        let geographicName=properties.Street;
+        if(identifier==='NODEID') {
+          const names=String(properties.IntersectingStreets??'').split(';').map(name=>name.trim()).filter(Boolean);
+          // Only terminal street types are optional. Keep them when shortening
+          // would collapse different streets at this intersection to one name.
+          const shortened=names.map(name=>name.replace(/\s+(?:STREET|ST|AVENUE|AVE|ROAD|RD|BOULEVARD|BLVD|DRIVE|DR|LANE|LN|PLACE|PL|COURT|CT|TERRACE|TER|PARKWAY|PKWY|HIGHWAY|HWY)$/i,'').trim());
+          const display=names.map((name,i)=>{
+            const base=shortened[i];
+            const ambiguous=shortened.some((other,j)=>i!==j&&other.toUpperCase()===base.toUpperCase()&&names[j].toUpperCase()!==name.toUpperCase());
+            return (ambiguous?name:base).toLowerCase()
+              .replace(/\b[a-z]/g,letter=>letter.toUpperCase())
+              .replace(/(\d)(St|Nd|Rd|Th)\b/g,(_,digit,suffix)=>digit+suffix.toLowerCase());
+          });
+          geographicName=display.join(' & ');
+        }
+        if(identifier==='CorridorID') {
+          geographicName=String(properties.CorridorName??'').toLowerCase()
+            .replace(/\b[a-z]/g,letter=>letter.toUpperCase())
+            .replace(/(\d)(St|Nd|Rd|Th)\b/g,(_,digit,suffix)=>digit+suffix.toLowerCase());
+        }
+        streetLine(geographicName,'street-tooltip-name');
+        streetLine('Crash Count: '+properties.CrashCount+' ('+rank+')');
+        if(identifier!=='CorridorID')streetSection('Parking Violations',identifier==='NODEID'?nodeParking:streetParking);
+        streetSection('311 Complaints',serviceCategories);
+      } else {
+        tooltipFormats[identifier].fields.forEach(([field,label])=>row(label,properties[field]));
+        section('Parking violations — FY2020–2027',tooltipFormats[identifier].parking);
+        section('311 service requests — 2020 onward',serviceCategories);
+      }
       tooltip.setDOMContent(element);contentKey=cacheKey;
     }
     tooltip.setLngLat(map.unproject([pointerPoint.x,pointerPoint.y]));
     if(!tooltip.isOpen())tooltip.addTo(map);
   }
-  function loadLookups() {
-    if(lookupPromise||lookupFailed)return lookupPromise;
-    lookupPromise=fetch(config.lookups).then(response=>{
-      if(!response.ok)throw new Error('Analytical lookup download failed');
-      return response.json(); // The existing server supplies Content-Encoding: gzip.
-    }).then(tables=>{lookupTables=tables;renderHover();return tables;}).catch(error=>{
-      lookupFailed=true;console.error(error);status.textContent='Analytical tooltip data could not be loaded.';
+  function selectPeriod(year) {
+    selectedYear=year;
+    const request=++periodRequest,started=performance.now();
+    const cached=periodCache.has(year);
+    periodControl.dataset.selectedYear=String(year);
+    periodStatus.textContent='Loading '+year+'–2026…'+(activeYear!==null?' Displaying '+activeYear+'–2026.':'');
+    periodControl.setAttribute('aria-busy','true');
+    if(!cached) {
+      const download=fetch('assets/tooltip-lookups-'+year+'-2026.json.gz').then(response=>{
+        if(!response.ok)throw new Error('Analytical lookup download failed');
+        return response.json(); // Local server supplies Content-Encoding: gzip.
+      });
+      periodCache.set(year,download);
+      download.catch(()=>{if(periodCache.get(year)===download)periodCache.delete(year);});
+    }
+    const job=periodCache.get(year).then(tables=>{
+      // Requests may complete out of order. Cache them, but only commit the
+      // latest requested period. Keep old colors/tooltips together while loading.
+      if(request!==periodRequest)return;
+      const loaded=performance.now();
+      hideHover();contentKey=null;lastQueryPoint=null;
+      if(colorFrame){cancelAnimationFrame(colorFrame);colorFrame=0;}
+      lookupTables=tables;activeYear=year;
+      for(const key of Object.keys(fieldIndices))delete fieldIndices[key];
+      const recolorStart=performance.now();
+      const featuresUpdated=populateFeatureColors()||0;
+      applyDatasetColors();
+      const recolorMs=performance.now()-recolorStart;
+      // State and lookup commit in one JS turn, before the next map paint.
+      // Tiles loaded later must match this version before a color is displayed.
+      periodControl.dataset.activeYear=String(year);
+      periodControl.setAttribute('aria-busy','false');periodStatus.textContent='';
+      scheduleHover(true);
+      const detail={startYear:year,loadMs:loaded-started,recolorMs,cached,featuresUpdated};
+      performance.measure('analytical-period-'+year+'-recolor',{start:recolorStart,end:performance.now()});
+      window.dispatchEvent(new CustomEvent('analyticalperiodchange',{detail}));
+      return tables;
+    }).catch(error=>{
+      if(request!==periodRequest)return;
+      periodControl.setAttribute('aria-busy','false');
+      periodStatus.textContent='Could not load '+year+'–2026.'+(activeYear!==null?' Still displaying '+activeYear+'–2026.':' Please try again.');
+      console.error(error);
     });
-    return lookupPromise;
+    pendingPeriod=job;
+    return job;
+  }
+  function loadLookups() {
+    if(lookupTables)return Promise.resolve(lookupTables);
+    return pendingPeriod||selectPeriod(selectedYear);
   }
   // Query a small box, then retain the original circular hit areas. A box alone
   // would make tiny intersection dots much easier to hit than in Folium.
@@ -342,8 +537,6 @@
   map.on('moveend',()=>scheduleHover(true));
   map.once('load',()=>{mapReady=true;scheduleHover(true);});
   map.on('idle',()=>scheduleHover(true)); // Recheck once when newly fetched tiles finish.
-  map.once('idle',()=>{
-    if(window.requestIdleCallback)requestIdleCallback(loadLookups);else setTimeout(loadLookups,0);
-  });
+
   new ResizeObserver(() => map.resize()).observe(map.getContainer());
 })().catch(error => {document.getElementById('status').textContent=error.message;console.error(error);});

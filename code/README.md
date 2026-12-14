@@ -1,3 +1,5 @@
+> **Current crash production:** January 1, 2020–December 10, 2026 inclusive; 680,379 observations, 542,392 assigned (79.7191%). Updated incrementally with a June 5–11 overlap; all 638,009 existing assignments were reused unchanged. Earlier crash figures below are historical until updated. The website and generated analytical assets remain unchanged. See [API migration and incremental update methodology](docs/CRASH_API_MIGRATION.md). Earlier production states remain in `archive/`; annual aggregates have not been regenerated for the current snapshot.
+
 # NYC mobility frictions: finalized production framework
 
 This guide documents the current approved production methodology and saved results, finalized for now on December 12, 2026. It introduces no new matching or geographic rules. The production map uses crash-based colors and includes FY2027 parking counts in tooltips. Parking has a separate street/intersection assignment pipeline described below; 311 is not yet assigned. The saved HTML has not been regenerated after the latest FY2027 snapshot replacement.
@@ -7,7 +9,7 @@ This guide documents the current approved production methodology and saved resul
 From the workspace directory `/Users/foxkloske/Desktop/DataScienceFolder`, using the existing Python environment:
 
 ```sh
-.venv-1/bin/python DataScienceCapstone/code/RunPipeline.py
+.venv-1/bin/python DataScienceCapstone/code/RunPipeline.py --use-crash-snapshot
 ```
 
 This runs each stage once and stops on failure:
@@ -21,7 +23,7 @@ This runs each stage once and stops on failure:
 | `map.py` | Join geography and counts, calculate percentiles/colors, and render the existing HTML map. |
 | `VerifyProductionAssignments.py` | Check current integrity only; routine verification has no archive dependency. |
 
-Open **`DataScienceCapstone/code/nyc_lion_map.html`** after completion. For assignments alone, run `.venv-1/bin/python DataScienceCapstone/code/CrashTest.py`; for map/colors alone, run `.venv-1/bin/python DataScienceCapstone/code/map.py`. Do not use those partial commands when their upstream inputs are stale.
+Open **`DataScienceCapstone/code/nyc_lion_map.html`** after completion. For assignments alone, run `.venv-1/bin/python DataScienceCapstone/code/CrashTest.py --use-snapshot`; for map/colors alone, run `.venv-1/bin/python DataScienceCapstone/code/map.py`. Do not use those partial commands when their upstream inputs are stale.
 
 `BuildPhysicalIntersectionsV3.py`, `RecoverPhysicalIntersectionsV4.py`, `BuildPhysicalIntersectionsV5.py`, and experimental assignment scripts are historical research tools, not production entry points. `BuildRampIndependentGeography.py` reconstructs the approved roadway package directly from original LION and `corridors/corridor_lookup.csv`. It requires a new `--output` directory and validates all four layers against `docs/validation/approved_geography_reference.json`; no experimental data supplies membership. `GeographicReference.py` implements the compact reference signatures. Routine pipeline execution continues using the unchanged frozen v2 package.
 

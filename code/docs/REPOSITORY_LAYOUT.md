@@ -13,7 +13,7 @@ Open http://127.0.0.1:8000/. Existing generated assets are retained; serving doe
 The complete crash/geography/Folium pipeline command is now:
 
 ```sh
-.venv-1/bin/python DataScienceCapstone/code/RunPipeline.py
+.venv-1/bin/python DataScienceCapstone/code/RunPipeline.py --use-crash-snapshot
 ```
 
 Other processing commands in the active README and methodology documentation use the same `DataScienceCapstone/code/` prefix. Do not run pipelines merely to launch the website.

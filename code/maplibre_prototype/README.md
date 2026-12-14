@@ -61,3 +61,17 @@ The builder never imports/executes map.py, writes production count files, or cal
 For eventual public deployment, the viewer can be static-hosted and the archive placed on a range-capable object-storage/CDN endpoint with proper CORS. The Python server is not required in production. Hosting configuration and full tooltip/UI integration are future steps.
 
 References: https://docs.protomaps.com/pmtiles/maplibre and https://docs.protomaps.com/pmtiles/create .
+
+### Cumulative calendar-year tooltip assets
+
+Generate the seven 2020–2026 through 2026 cumulative files without touching the current lookup or PMTiles:
+
+```sh
+.venv-1/bin/python DataScienceCapstone/code/maplibre_prototype/build_assets.py --period-lookups-only
+```
+
+This reads only `calendar_year_counts/` plus the existing tooltip lookup for static names, name variants and ID structure. `period_lookups.py` reads existing category literals from `map.py` without executing it. Outputs are `assets/tooltip-lookups-YYYY-2026.json.gz` and `assets/period-lookups-manifest.json`. The frontend does not yet use these files.
+
+Each file retains the existing unit tables/fields and adds numeric `CrashPercentile`, `ParkingPercentile`, `ServicePercentile` and corresponding `*Color` fields where applicable. Percentiles rank positive units separately by dataset/unit/period, with minimum-rank ties. Two-decimal `*PercentileLabel` fields support existing tooltips; colors use the full-precision ranks. Zero units have null numeric ranks and green colors. Missing-ID compatibility pieces are gray and unranked. Parking fields remain absent for corridors (not measured). No individual category percentiles are calculated.
+
+All periods end in calendar 2026: 2019 and 2027 parking records are excluded. Files preserve the source snapshots' actual partial-year coverage, recorded in the manifest; a calendar-year boundary does not imply complete-year observations. Counts reconcile per unit against both category and total annual files. Static metadata and names are unchanged.

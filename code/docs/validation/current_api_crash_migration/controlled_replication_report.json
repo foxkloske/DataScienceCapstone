@@ -1,0 +1,579 @@
+{
+  "output": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/assignment_replication",
+  "production_summary": {
+    "total_crashes": 638009,
+    "intersection_assignments": 268705,
+    "independent_street_assignments": 158334,
+    "independent_ramp_assignments": 587,
+    "independent_nonramp_assignments": 157747,
+    "independent_mixed_nearest_piece_assignments": 0,
+    "corridor_assignments": 78580,
+    "total_assigned": 505619,
+    "assignment_rate_percent": 79.24950901946525,
+    "total_unassigned": 132390,
+    "unassignment_rate_percent": 20.750490980534757,
+    "remaining_unassigned_street_only": 71458,
+    "new_ramp_name_assignments_within_50m": 585
+  },
+  "assignment_comparison": [
+    {
+      "dimension": "unit",
+      "label": "NODEID",
+      "observations_legacy": 637256,
+      "count_legacy": 268151,
+      "rate_percent_legacy": 42.07900749463324,
+      "observations_current": 638009,
+      "count_current": 268705,
+      "rate_percent_current": 42.11617704452445,
+      "count_difference": 554,
+      "rate_difference_pp": 0.0371695498912103
+    },
+    {
+      "dimension": "unit",
+      "label": "GenericID",
+      "observations_legacy": 637256,
+      "count_legacy": 158078,
+      "rate_percent_legacy": 24.8060434111252,
+      "observations_current": 638009,
+      "count_current": 158334,
+      "rate_percent_current": 24.81689129777166,
+      "count_difference": 256,
+      "rate_difference_pp": 0.0108478866464594
+    },
+    {
+      "dimension": "unit",
+      "label": "CorridorID",
+      "observations_legacy": 637256,
+      "count_legacy": 79100,
+      "rate_percent_legacy": 12.412593996761114,
+      "observations_current": 638009,
+      "count_current": 78580,
+      "rate_percent_current": 12.316440677169131,
+      "count_difference": -520,
+      "rate_difference_pp": -0.0961533195919823
+    },
+    {
+      "dimension": "unit",
+      "label": "unassigned",
+      "observations_legacy": 637256,
+      "count_legacy": 131927,
+      "rate_percent_legacy": 20.70235509748045,
+      "observations_current": 638009,
+      "count_current": 132390,
+      "rate_percent_current": 20.750490980534757,
+      "count_difference": 463,
+      "rate_difference_pp": 0.0481358830543072
+    },
+    {
+      "dimension": "category",
+      "label": "Intersection",
+      "observations_legacy": 317588,
+      "count_legacy": 277279,
+      "rate_percent_legacy": 87.30776981498042,
+      "observations_current": 317992,
+      "count_current": 277861,
+      "rate_percent_current": 87.3798711917281,
+      "count_difference": 582,
+      "rate_difference_pp": 0.0721013767476819
+    },
+    {
+      "dimension": "category",
+      "label": "No street information",
+      "observations_legacy": 5,
+      "count_legacy": 0,
+      "rate_percent_legacy": 0.0,
+      "observations_current": 5,
+      "count_current": 0,
+      "rate_percent_current": 0.0,
+      "count_difference": 0,
+      "rate_difference_pp": 0.0
+    },
+    {
+      "dimension": "category",
+      "label": "Street address",
+      "observations_legacy": 178288,
+      "count_legacy": 157497,
+      "rate_percent_legacy": 88.33853091627032,
+      "observations_current": 178545,
+      "count_current": 157749,
+      "rate_percent_current": 88.3525161723935,
+      "count_difference": 252,
+      "rate_difference_pp": 0.0139852561231919
+    },
+    {
+      "dimension": "category",
+      "label": "Street only",
+      "observations_legacy": 141375,
+      "count_legacy": 70553,
+      "rate_percent_legacy": 49.90486295313882,
+      "observations_current": 141467,
+      "count_current": 70009,
+      "rate_percent_current": 49.48786642821294,
+      "count_difference": -544,
+      "rate_difference_pp": -0.416996524925878
+    }
+  ],
+  "unit_comparisons": {
+    "GenericID": {
+      "units": 88654,
+      "identical": 88397,
+      "identical_percent": 99.71010896293456,
+      "increased": 255,
+      "decreased": 2,
+      "net_difference": 256,
+      "difference_distribution": {
+        "-1": 2,
+        "0": 88397,
+        "1": 252,
+        "2": 3
+      },
+      "absolute_difference_quantiles": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "0.95": 0.0,
+        "0.99": 0.0,
+        "1.0": 2.0
+      }
+    },
+    "NODEID": {
+      "units": 42891,
+      "identical": 42353,
+      "identical_percent": 98.74565759716491,
+      "increased": 533,
+      "decreased": 5,
+      "net_difference": 554,
+      "difference_distribution": {
+        "-1": 5,
+        "0": 42353,
+        "1": 511,
+        "2": 18,
+        "3": 4
+      },
+      "absolute_difference_quantiles": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "0.95": 0.0,
+        "0.99": 1.0,
+        "1.0": 3.0
+      }
+    },
+    "CorridorID": {
+      "units": 54,
+      "identical": 30,
+      "identical_percent": 55.55555555555556,
+      "increased": 21,
+      "decreased": 3,
+      "net_difference": -520,
+      "difference_distribution": {
+        "-597": 1,
+        "-1": 2,
+        "0": 30,
+        "1": 5,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 5,
+        "6": 1,
+        "7": 1,
+        "11": 1
+      },
+      "absolute_difference_quantiles": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "0.9": 5.0,
+        "0.95": 6.349999999999994,
+        "0.99": 286.41999999999933,
+        "1.0": 597.0
+      }
+    }
+  },
+  "largest_discrepancies": [
+    {
+      "GenericID": 40840.0,
+      "crashes_legacy": 37,
+      "crashes_current": 39,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "GenericID",
+      "name": "MYRTLE AVENUE",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 57548.0,
+      "crashes_legacy": 77,
+      "crashes_current": 79,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "GenericID",
+      "name": "SHORE PARKWAY",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 59154.0,
+      "crashes_legacy": 23,
+      "crashes_current": 25,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "GenericID",
+      "name": "PENNSYLVANIA AVENUE",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 10150.0,
+      "crashes_legacy": 85,
+      "crashes_current": 86,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "QUEENS BOULEVARD",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 102745.0,
+      "crashes_legacy": 10,
+      "crashes_current": 11,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "COLUMBIA STREET",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 105185.0,
+      "crashes_legacy": 1,
+      "crashes_current": 2,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "BEACH 58 STREET",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 105390.0,
+      "crashes_legacy": 5,
+      "crashes_current": 6,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "TROUTMAN STREET",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 10552.0,
+      "crashes_legacy": 14,
+      "crashes_current": 15,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "DITMARS BOULEVARD",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 107125.0,
+      "crashes_legacy": 1,
+      "crashes_current": 2,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "254 STREET",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": 1072.0,
+      "crashes_legacy": 6,
+      "crashes_current": 7,
+      "difference": 1,
+      "absolute_difference": 1,
+      "unit_type": "GenericID",
+      "name": "MERCER STREET",
+      "NODEID": "",
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 60,
+      "crashes_current": 63,
+      "difference": 3,
+      "absolute_difference": 3,
+      "unit_type": "NODEID",
+      "name": "ATLANTIC AVENUE; NOSTRAND AVENUE",
+      "NODEID": 19022.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 269,
+      "crashes_current": 272,
+      "difference": 3,
+      "absolute_difference": 3,
+      "unit_type": "NODEID",
+      "name": "ATLANTIC AVENUE; PENNSYLVANIA AVENUE",
+      "NODEID": 29303.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 104,
+      "crashes_current": 107,
+      "difference": 3,
+      "absolute_difference": 3,
+      "unit_type": "NODEID",
+      "name": "CYPRESS AVENUE; VERMONT PLACE",
+      "NODEID": 30221.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 12,
+      "crashes_current": 15,
+      "difference": 3,
+      "absolute_difference": 3,
+      "unit_type": "NODEID",
+      "name": "BARNES AVENUE; SOUTH OAK DRIVE",
+      "NODEID": 53554.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 8,
+      "crashes_current": 10,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "20 AVENUE; BATH AVENUE",
+      "NODEID": 12731.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 36,
+      "crashes_current": 38,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "CLARENDON ROAD; NOSTRAND AVENUE",
+      "NODEID": 18415.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 48,
+      "crashes_current": 50,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "ATLANTIC AVENUE; CARLTON AVENUE",
+      "NODEID": 18702.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 37,
+      "crashes_current": 39,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "ATLANTIC AVENUE; FRANKLIN AVENUE",
+      "NODEID": 18907.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 36,
+      "crashes_current": 38,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "EASTERN PARKWAY; NEW YORK AVENUE",
+      "NODEID": 19006.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 45,
+      "crashes_current": 47,
+      "difference": 2,
+      "absolute_difference": 2,
+      "unit_type": "NODEID",
+      "name": "ATLANTIC AVENUE; BROOKLYN AVENUE",
+      "NODEID": 19071.0,
+      "CorridorID": ""
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 660,
+      "crashes_current": 63,
+      "difference": -597,
+      "absolute_difference": 597,
+      "unit_type": "CorridorID",
+      "name": "WILLIAMSBURG BRIDGE",
+      "NODEID": "",
+      "CorridorID": "COR054"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 6415,
+      "crashes_current": 6426,
+      "difference": 11,
+      "absolute_difference": 11,
+      "unit_type": "CorridorID",
+      "name": "GRAND CENTRAL PARKWAY",
+      "NODEID": "",
+      "CorridorID": "COR022"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 5462,
+      "crashes_current": 5469,
+      "difference": 7,
+      "absolute_difference": 7,
+      "unit_type": "CorridorID",
+      "name": "BROOKLYN QUEENS EXPRESSWAY",
+      "NODEID": "",
+      "CorridorID": "COR007"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 3931,
+      "crashes_current": 3937,
+      "difference": 6,
+      "absolute_difference": 6,
+      "unit_type": "CorridorID",
+      "name": "CROSS BRONX EXPRESSWAY",
+      "NODEID": "",
+      "CorridorID": "COR013"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 9448,
+      "crashes_current": 9453,
+      "difference": 5,
+      "absolute_difference": 5,
+      "unit_type": "CorridorID",
+      "name": "BELT PARKWAY",
+      "NODEID": "",
+      "CorridorID": "COR003"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 1058,
+      "crashes_current": 1063,
+      "difference": 5,
+      "absolute_difference": 5,
+      "unit_type": "CorridorID",
+      "name": "CLEARVIEW EXPRESSWAY",
+      "NODEID": "",
+      "CorridorID": "COR011"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 4518,
+      "crashes_current": 4523,
+      "difference": 5,
+      "absolute_difference": 5,
+      "unit_type": "CorridorID",
+      "name": "CROSS ISLAND PARKWAY",
+      "NODEID": "",
+      "CorridorID": "COR014"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 2582,
+      "crashes_current": 2587,
+      "difference": 5,
+      "absolute_difference": 5,
+      "unit_type": "CorridorID",
+      "name": "HENRY HUDSON PARKWAY",
+      "NODEID": "",
+      "CorridorID": "COR025"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 3988,
+      "crashes_current": 3993,
+      "difference": 5,
+      "absolute_difference": 5,
+      "unit_type": "CorridorID",
+      "name": "MAJOR DEEGAN EXPRESSWAY",
+      "NODEID": "",
+      "CorridorID": "COR034"
+    },
+    {
+      "GenericID": "",
+      "crashes_legacy": 692,
+      "crashes_current": 696,
+      "difference": 4,
+      "absolute_difference": 4,
+      "unit_type": "CorridorID",
+      "name": "HUTCHINSON RIVER PARKWAY",
+      "NODEID": "",
+      "CorridorID": "COR027"
+    }
+  ],
+  "common_input_control": {
+    "unique_common_inputs": 604798,
+    "assignment_differences": 0,
+    "identical_percent": 100.0,
+    "legacy_not_in_unique_common_control": 32458,
+    "current_not_in_unique_common_control": 33211,
+    "note": "Whitespace-normalized input fingerprints; ambiguous duplicate input signatures excluded. Different IDs are not evidence of different crashes."
+  },
+  "field_mapping": {
+    "on_street_name": "on_street",
+    "cross_street_name": "cross_street",
+    "off_street_name": "street_address"
+  },
+  "methodology": "Unmodified production load_processed_network, assign_crashes and save_production_results; in-memory input mapping adapter and temporary OUTPUT only",
+  "files_bytes": {
+    "assignment_rate_comparison.csv": 958,
+    "controlled_replication_report.json": 14924,
+    "category_assignment_summary.csv": 305,
+    "unmatched_crashes.csv": 27869153,
+    "assignment_methodology.json": 1187,
+    "corridor_crash_counts.csv": 1799,
+    "node_crash_counts.csv": 348006,
+    "genericid_count_comparison.csv": 1250417,
+    "assignment_reasons.csv": 808,
+    "common_input_assignment_differences.csv": 295,
+    "largest_unit_discrepancies.csv": 1665,
+    "flagged_crashes.csv": 28685989,
+    "genericid_crash_counts.csv": 892710,
+    "crash_assignment_audit.csv": 163997287,
+    "overall_assignment_summary.json": 530,
+    "unassigned_street_only_name_frequency.csv": 160292,
+    "nodeid_count_comparison.csv": 614265,
+    "corridorid_count_comparison.csv": 1107,
+    "assignment_summary.csv": 92
+  },
+  "compatibility_findings": {
+    "common_input_control": "604798 unique common inputs; zero assignment differences.",
+    "Williamsburg Bridge": {
+      "CorridorID": "COR054",
+      "legacy_assigned": 660,
+      "current_assigned": 63,
+      "difference": -597,
+      "legacy_truncated_names_assigned": {
+        "WILLIAMSBURG BRIDGE OUTER ROADWA": 351,
+        "WILLIAMSBURG BRIDGE INNER ROADWA": 246
+      },
+      "current_expanded_names_unmatched": {
+        "WILLIAMSBURG BRIDGE OUTER ROADWAY": 352,
+        "WILLIAMSBURG BRIDGE INNER ROADWAY": 246
+      },
+      "interpretation": "Expanded source names no longer match approved truncated aliases. No alias changes applied."
+    },
+    "production_assignment_runs": 1,
+    "diagnostics_only_resume": "Comparison resumed from saved temporary outputs after pandas nullable-ID formatting was corrected in temporary diagnostics; assignments were not repeated."
+  }
+}

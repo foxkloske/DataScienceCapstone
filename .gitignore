@@ -69,3 +69,13 @@ node_modules/
 .npmrc
 service-account*.json
 client_secret*.json
+
+# Calendar-year aggregates and incomplete/staged processing outputs
+/code/calendar_year_counts/
+/code/crash_counts*_staging/
+*.partial
+*.tmp
+*.temp
+*~
+*.swp
+*.swo

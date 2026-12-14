@@ -25,6 +25,44 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def add_friction_totals(lookups):
+    """Enrich display lookups from aggregates, ranking only positive-count units, just like crashes."""
+    for identifier, table in lookups.items():
+        fields, rows = table['fields'], table['rows']
+        for prefix in (['Parking', 'Service'] if identifier != 'CorridorID' else ['Service']):
+            if prefix == 'Parking':
+                frame = pd.read_csv(PROJECT/'parking_counts/combined'/f'{identifier.lower()}_parking_counts.csv', dtype={identifier:str})
+                assert frame[identifier].is_unique
+                columns = [c for c in frame if c.startswith('code_') and c.endswith('_count')]
+                totals = frame[columns].sum(axis=1)
+                assert totals.eq(frame['total_selected_violations']).all()
+            else:
+                frame = pd.read_csv(PROJECT/'311_counts/2020_present'/f'{identifier.lower()}_311_counts.csv', dtype={identifier:str})
+                assert not frame.duplicated([identifier, 'complaint_type']).any()
+                frame = frame.groupby(identifier, as_index=False)['observation_count'].sum()
+                totals = frame['observation_count']
+            values = dict(zip(frame[identifier], totals.astype(int)))
+            # Missing-ID display pieces are not separate analysis units.
+            units = [key for key in rows if not key.startswith('missing:')]
+            assert set(values).issubset(set(units))
+            counts = pd.Series({key:values.get(key, 0) for key in units})
+            positive = counts[counts > 0]
+            # Same positive-only distribution, minimum-rank ties, and single-unit
+            # case as map.py's ranked_counts. Zero units remain in the lookup.
+            ranks = 100*(positive.rank(method='min')-1)/(len(positive)-1) if len(positive)>1 else positive*0.0
+            category_indices = [i for i,field in enumerate(fields) if field.startswith(prefix) and field not in {prefix+'Total',prefix+'PercentileLabel'}]
+            for field in [prefix+'Total', prefix+'PercentileLabel']:
+                if field not in fields:
+                    fields.append(field)
+                    for row in rows.values():row.append(None)
+            for key,row in rows.items():
+                total = int(values.get(key,0))
+                assert sum(int(row[i] or 0) for i in category_indices)==total, (identifier,key,prefix)
+                row[fields.index(prefix+'Total')] = total
+                row[fields.index(prefix+'PercentileLabel')] = f'{ranks[key]:.2f}' if total > 0 else 'Not ranked (0 counts)'
+    return lookups
+
+
 def shared_lookups():
     # Retain the exact existing lookup tables, including per-piece name variants.
     # Read the JSON literal only; never import or execute map.py.
@@ -36,6 +74,7 @@ def shared_lookups():
         payload=content[start:end].strip()
         if payload.endswith(b';'):payload=payload[:-1]
         lookups=json.loads(payload)
+    add_friction_totals(lookups)
     with gzip.open(ASSETS/'tooltip-lookups.json.gz','wb',compresslevel=6) as target:
         target.write(json.dumps(lookups,separators=(',',':'),ensure_ascii=False).encode())
     return lookups
@@ -211,4 +250,12 @@ def main():
     print(json.dumps({'feature_coverage':coverage,'asset_bytes':report['assets']},indent=2),flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if sys.argv[1:] == ['--period-lookups-only']:
+        from period_lookups import build_period_lookups
+        build_period_lookups(PROJECT, ASSETS)
+    elif sys.argv[1:] == ['--lookups-only']:
+        tables=shared_lookups()
+        print('Updated tooltip lookup only; no tile generation:', {k:len(v['rows']) for k,v in tables.items()})
+    else:
+        main()

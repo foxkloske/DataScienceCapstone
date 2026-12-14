@@ -55,46 +55,11 @@ def api_get(params):
             time.sleep(2 * (attempt + 1))
 
 
-def load_crashes():
-    """Download every 2020-onward row once; subsequent runs use the snapshot."""
-    OUTPUT.mkdir(exist_ok=True)
-    cache = OUTPUT / "crashes_2020_onward_snapshot.csv"
-    fields = ["collision_id", "crash_date", "borough", "zip_code", "on_street_name",
-              "off_street_name", "cross_street_name", "latitude", "longitude"]
-    if cache.exists():
-        data = pd.read_csv(cache, dtype=str, keep_default_na=False)
-        print(f"Using saved snapshot: {len(data):,} crashes", flush=True)
-    else:
-        where = "crash_date >= '2020-01-01T00:00:00'"
-        expected = int(api_get({"$select": "count(*) as n", "$where": where})[0]["n"])
-        records = []
-        last_id = -1
-        # collision_id is unique and numeric. Keyset paging avoids duplicate rows
-        # that can arise when offset pages shift while the live dataset changes.
-        while True:
-            page = api_get({"$select": ",".join(fields),
-                            "$where": where + f" AND collision_id > {last_id}",
-                            "$order": "collision_id ASC", "$limit": 50000})
-            if not page:
-                break
-            records.extend(page)
-            last_id = int(page[-1]["collision_id"])
-            print(f"Downloaded {len(records):,} / approximately {expected:,}", flush=True)
-        data = pd.DataFrame(records).reindex(columns=fields).fillna("")
-        data.to_csv(cache, index=False)
-        (OUTPUT / "snapshot_metadata.json").write_text(json.dumps({
-            "retrieved_at_utc": pd.Timestamp.now(tz="UTC").isoformat(),
-            "api": API, "where": where, "pre_download_count": expected,
-            "downloaded_rows": len(data),
-            "note": "Live API pages are not an atomic snapshot; subsequent runs reuse this file."
-        }, indent=2))
-    assert data.collision_id.is_unique, "Duplicate collision IDs in snapshot"
-    assert pd.to_datetime(data.crash_date).ge(pd.Timestamp("2020-01-01")).all()
-    # IMPORTANT: NYC's API names are reversed relative to the displayed labels.
-    # Rename to unambiguous working names immediately, then use those below.
-    data = data.rename(columns={"off_street_name": "cross_street",
-                                "cross_street_name": "street_address",
-                                "on_street_name": "on_street"})
+def load_crashes(*, use_snapshot=False):
+    """Read an explicitly acknowledged, versioned snapshot; never fetch silently."""
+    from CrashSnapshot import read_snapshot
+    data = read_snapshot(OUTPUT / 'crashes_2020_onward_snapshot.csv',
+                         OUTPUT / 'snapshot_metadata.json', acknowledge_snapshot=use_snapshot)
     for name in ["on_street", "cross_street", "street_address"]:
         data[name] = data[name].fillna("").str.strip()
     for name in ["latitude", "longitude"]:
@@ -177,7 +142,7 @@ def load_processed_network():
     assert not corridors.RW_TYPE.str.strip().eq("9").any()
     assert ordinary.CorridorID.isna().all()
     assert corridors.CorridorID.nunique() == 54
-    # Activate Table 1 approvals only for corridor crash-name validation. The
+    # Activate Table 1 and explicitly approved API compatibility aliases. The
     # approved corridor geometries/names remain unchanged; Table 2/3 are not added.
     additions = json.loads((corridor_folder / "proposed_additional_corridor_names.json").read_text())
     for name, entry in additions["AdditionalCorridorNames"].items():
@@ -430,7 +395,9 @@ def save_production_results(audit, network):
         'ramps':'Explicit ramp/exit rules in corridors/independent_ramp_matching_rules.json; nearest matching highway-family independent RW9 piece within 50m',
         'corridor_ties_m':1e-6,'ramp_ties_m':1e-6,'ordinary_node_ties':'Exact sjoin_nearest ties across distinct unit IDs',
         'corridor_distance_limit':None,'ramp_distance_limit_m':50,
-        'experimental_assignment_inputs':[], 'map_regenerated':False}
+        'experimental_assignment_inputs':[], 'map_regenerated':False,
+        'input_mapping_version':json.loads((OUTPUT/'snapshot_metadata.json').read_text()).get('field_mapping_version') if (OUTPUT/'snapshot_metadata.json').exists() else None,
+        'additional_alias_policy':'Approved Table 1 plus four explicit current-API compatibility aliases; no automatic prefix/fuzzy aliases'}
     (OUTPUT / 'assignment_methodology.json').write_text(json.dumps(methodology, indent=2)+'\n')
     print(json.dumps(summary, indent=2), flush=True)
     return summary

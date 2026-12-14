@@ -1,0 +1,1013 @@
+{
+  "directory": "/private/tmp/nyc_crash_legacy_range_bfvd53m6",
+  "where": "crash_date >= '2020-01-01T00:00:00' AND crash_date < '2026-06-12T00:00:00'",
+  "source": "https://data.cityofnewyork.us/resource/h9gi-nx95.json",
+  "before": {
+    "n": "638009",
+    "unique_ids": "638009",
+    "earliest": "2020-01-01T00:00:00.000",
+    "latest": "2026-06-11T00:00:00.000"
+  },
+  "after": {
+    "n": "638009",
+    "unique_ids": "638009",
+    "earliest": "2020-01-01T00:00:00.000",
+    "latest": "2026-06-11T00:00:00.000"
+  },
+  "retrieved": 638009,
+  "pagination": "16 disjoint hexadecimal-prefix partitions; 10,000-row text-keyset pages; strict ordering within partitions and global merged output",
+  "checks": "All passed: pre/post aggregate stability, count completeness, unique IDs, strict text ordering, date bounds",
+  "partitions": [
+    {
+      "prefix": "0",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_0.csv",
+      "count": 39853,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9853
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "1",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_1.csv",
+      "count": 39914,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9914
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "2",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_2.csv",
+      "count": 40049,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        10000,
+        49
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "3",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_3.csv",
+      "count": 40170,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        10000,
+        170
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "4",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_4.csv",
+      "count": 39581,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9581
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "5",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_5.csv",
+      "count": 39749,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9749
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "6",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_6.csv",
+      "count": 39613,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9613
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "7",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_7.csv",
+      "count": 40151,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        10000,
+        151
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "8",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_8.csv",
+      "count": 39750,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9750
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "9",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_9.csv",
+      "count": 39716,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9716
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "a",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_a.csv",
+      "count": 40097,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        10000,
+        97
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "b",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_b.csv",
+      "count": 39920,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9920
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "c",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_c.csv",
+      "count": 39861,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9861
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "d",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_d.csv",
+      "count": 39658,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9658
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "e",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_e.csv",
+      "count": 39938,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9938
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    },
+    {
+      "prefix": "f",
+      "path": "/private/tmp/nyc_crash_legacy_range_bfvd53m6/part_f.csv",
+      "count": 39989,
+      "pages": [
+        10000,
+        10000,
+        10000,
+        9989
+      ],
+      "earliest": "2020-01-01T00:00:00.000",
+      "latest": "2026-06-11T00:00:00.000"
+    }
+  ],
+  "legacy_date_range": [
+    "2020-01-01T00:00:00.000",
+    "2026-06-11T00:00:00.000"
+  ],
+  "current_date_range": [
+    "2020-01-01T00:00:00.000",
+    "2026-06-11T00:00:00.000"
+  ],
+  "monthly": [
+    {
+      "key": "2020-01",
+      "legacy": 14366,
+      "current": 14366,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-02",
+      "legacy": 13704,
+      "current": 13704,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-03",
+      "legacy": 11079,
+      "current": 11079,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-04",
+      "legacy": 4129,
+      "current": 4129,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-05",
+      "legacy": 6165,
+      "current": 6165,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-06",
+      "legacy": 7647,
+      "current": 7647,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2020-07",
+      "legacy": 9277,
+      "current": 9278,
+      "difference": 1,
+      "difference_percent": 0.010779346771585641
+    },
+    {
+      "key": "2020-08",
+      "legacy": 9823,
+      "current": 9824,
+      "difference": 1,
+      "difference_percent": 0.010180189351521938
+    },
+    {
+      "key": "2020-09",
+      "legacy": 9610,
+      "current": 9611,
+      "difference": 1,
+      "difference_percent": 0.01040582726326743
+    },
+    {
+      "key": "2020-10",
+      "legacy": 9710,
+      "current": 9711,
+      "difference": 1,
+      "difference_percent": 0.010298661174047374
+    },
+    {
+      "key": "2020-11",
+      "legacy": 9029,
+      "current": 9031,
+      "difference": 2,
+      "difference_percent": 0.022150847269908073
+    },
+    {
+      "key": "2020-12",
+      "legacy": 8379,
+      "current": 8379,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-01",
+      "legacy": 7719,
+      "current": 7719,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-02",
+      "legacy": 6976,
+      "current": 6976,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-03",
+      "legacy": 8262,
+      "current": 8262,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-04",
+      "legacy": 8754,
+      "current": 8754,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-05",
+      "legacy": 10290,
+      "current": 10290,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-06",
+      "legacy": 10611,
+      "current": 10611,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-07",
+      "legacy": 10003,
+      "current": 10003,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-08",
+      "legacy": 9880,
+      "current": 9880,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-09",
+      "legacy": 9898,
+      "current": 9898,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-10",
+      "legacy": 10205,
+      "current": 10205,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-11",
+      "legacy": 9377,
+      "current": 9377,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2021-12",
+      "legacy": 8583,
+      "current": 8583,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-01",
+      "legacy": 7915,
+      "current": 7915,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-02",
+      "legacy": 7391,
+      "current": 7391,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-03",
+      "legacy": 8860,
+      "current": 8860,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-04",
+      "legacy": 8550,
+      "current": 8550,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-05",
+      "legacy": 9464,
+      "current": 9464,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-06",
+      "legacy": 9478,
+      "current": 9478,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-07",
+      "legacy": 8885,
+      "current": 8885,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-08",
+      "legacy": 8923,
+      "current": 8923,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-09",
+      "legacy": 8884,
+      "current": 8884,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-10",
+      "legacy": 8960,
+      "current": 8960,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2022-11",
+      "legacy": 8184,
+      "current": 8185,
+      "difference": 1,
+      "difference_percent": 0.012218963831867057
+    },
+    {
+      "key": "2022-12",
+      "legacy": 8393,
+      "current": 8393,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-01",
+      "legacy": 7464,
+      "current": 7464,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-02",
+      "legacy": 6884,
+      "current": 6884,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-03",
+      "legacy": 8180,
+      "current": 8180,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-04",
+      "legacy": 7772,
+      "current": 7772,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-05",
+      "legacy": 8995,
+      "current": 8995,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-06",
+      "legacy": 8191,
+      "current": 8191,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-07",
+      "legacy": 8243,
+      "current": 8243,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-08",
+      "legacy": 8014,
+      "current": 8015,
+      "difference": 1,
+      "difference_percent": 0.012478163214374845
+    },
+    {
+      "key": "2023-09",
+      "legacy": 8293,
+      "current": 8293,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-10",
+      "legacy": 8717,
+      "current": 8717,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-11",
+      "legacy": 7860,
+      "current": 7860,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2023-12",
+      "legacy": 7994,
+      "current": 7994,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-01",
+      "legacy": 7542,
+      "current": 7542,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-02",
+      "legacy": 6841,
+      "current": 6841,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-03",
+      "legacy": 7861,
+      "current": 7861,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-04",
+      "legacy": 7161,
+      "current": 7161,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-05",
+      "legacy": 8196,
+      "current": 8196,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-06",
+      "legacy": 7967,
+      "current": 7967,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-07",
+      "legacy": 7496,
+      "current": 7496,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-08",
+      "legacy": 7640,
+      "current": 7640,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-09",
+      "legacy": 7842,
+      "current": 7842,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-10",
+      "legacy": 7796,
+      "current": 7796,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2024-11",
+      "legacy": 7364,
+      "current": 7365,
+      "difference": 1,
+      "difference_percent": 0.013579576317218903
+    },
+    {
+      "key": "2024-12",
+      "legacy": 7610,
+      "current": 7610,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2025-01",
+      "legacy": 6482,
+      "current": 6482,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2025-02",
+      "legacy": 5988,
+      "current": 5987,
+      "difference": -1,
+      "difference_percent": -0.016700066800267203
+    },
+    {
+      "key": "2025-03",
+      "legacy": 7035,
+      "current": 7035,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2025-04",
+      "legacy": 6924,
+      "current": 6924,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2025-05",
+      "legacy": 7636,
+      "current": 7636,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": "2025-06",
+      "legacy": 7483,
+      "current": 7486,
+      "difference": 3,
+      "difference_percent": 0.040090872644661234
+    },
+    {
+      "key": "2025-07",
+      "legacy": 7410,
+      "current": 7415,
+      "difference": 5,
+      "difference_percent": 0.06747638326585695
+    },
+    {
+      "key": "2025-08",
+      "legacy": 6989,
+      "current": 6992,
+      "difference": 3,
+      "difference_percent": 0.042924595793389614
+    },
+    {
+      "key": "2025-09",
+      "legacy": 7537,
+      "current": 7538,
+      "difference": 1,
+      "difference_percent": 0.013267878466233248
+    },
+    {
+      "key": "2025-10",
+      "legacy": 7537,
+      "current": 7538,
+      "difference": 1,
+      "difference_percent": 0.013267878466233248
+    },
+    {
+      "key": "2025-11",
+      "legacy": 7148,
+      "current": 7149,
+      "difference": 1,
+      "difference_percent": 0.013989927252378288
+    },
+    {
+      "key": "2025-12",
+      "legacy": 7377,
+      "current": 7378,
+      "difference": 1,
+      "difference_percent": 0.013555645926528399
+    },
+    {
+      "key": "2026-01",
+      "legacy": 6773,
+      "current": 6774,
+      "difference": 1,
+      "difference_percent": 0.014764506127270044
+    },
+    {
+      "key": "2026-02",
+      "legacy": 6492,
+      "current": 6495,
+      "difference": 3,
+      "difference_percent": 0.04621072088724584
+    },
+    {
+      "key": "2026-03",
+      "legacy": 6759,
+      "current": 6763,
+      "difference": 4,
+      "difference_percent": 0.05918035212309513
+    },
+    {
+      "key": "2026-04",
+      "legacy": 6665,
+      "current": 6671,
+      "difference": 6,
+      "difference_percent": 0.0900225056264066
+    },
+    {
+      "key": "2026-05",
+      "legacy": 7413,
+      "current": 7466,
+      "difference": 53,
+      "difference_percent": 0.7149602050451909
+    },
+    {
+      "key": "2026-06",
+      "legacy": 2322,
+      "current": 2985,
+      "difference": 663,
+      "difference_percent": 28.55297157622739
+    }
+  ],
+  "metrics": [
+    {
+      "key": [
+        "All",
+        "Both coordinate fields populated"
+      ],
+      "legacy": 594973,
+      "current": 596010,
+      "difference": 1037,
+      "difference_percent": 0.17429362340812105
+    },
+    {
+      "key": [
+        "All",
+        "Intersection"
+      ],
+      "legacy": 317588,
+      "current": 317992,
+      "difference": 404,
+      "difference_percent": 0.1272088366059171
+    },
+    {
+      "key": [
+        "All",
+        "No street information"
+      ],
+      "legacy": 5,
+      "current": 5,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": [
+        "All",
+        "Observations"
+      ],
+      "legacy": 637256,
+      "current": 638009,
+      "difference": 753,
+      "difference_percent": 0.11816287331935674
+    },
+    {
+      "key": [
+        "All",
+        "Street address"
+      ],
+      "legacy": 178288,
+      "current": 178545,
+      "difference": 257,
+      "difference_percent": 0.14414879296419278
+    },
+    {
+      "key": [
+        "All",
+        "Street only"
+      ],
+      "legacy": 141375,
+      "current": 141467,
+      "difference": 92,
+      "difference_percent": 0.06507515473032714
+    },
+    {
+      "key": [
+        "All",
+        "Valid nonzero coordinates"
+      ],
+      "legacy": 588501,
+      "current": 589517,
+      "difference": 1016,
+      "difference_percent": 0.1726420176006498
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Both coordinate fields populated"
+      ],
+      "legacy": 594961,
+      "current": 595716,
+      "difference": 755,
+      "difference_percent": 0.126899074056955
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Intersection"
+      ],
+      "legacy": 317581,
+      "current": 317832,
+      "difference": 251,
+      "difference_percent": 0.07903495486190924
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "No street information"
+      ],
+      "legacy": 5,
+      "current": 5,
+      "difference": 0,
+      "difference_percent": 0.0
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Observations"
+      ],
+      "legacy": 637244,
+      "current": 637714,
+      "difference": 470,
+      "difference_percent": 0.0737551079335388
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Street address"
+      ],
+      "legacy": 178284,
+      "current": 178445,
+      "difference": 161,
+      "difference_percent": 0.09030535550021314
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Street only"
+      ],
+      "legacy": 141374,
+      "current": 141432,
+      "difference": 58,
+      "difference_percent": 0.04102593121790428
+    },
+    {
+      "key": [
+        "Before June 11, 2026",
+        "Valid nonzero coordinates"
+      ],
+      "legacy": 588489,
+      "current": 589231,
+      "difference": 742,
+      "difference_percent": 0.1260856192724078
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Both coordinate fields populated"
+      ],
+      "legacy": 12,
+      "current": 294,
+      "difference": 282,
+      "difference_percent": 2350.0
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Intersection"
+      ],
+      "legacy": 7,
+      "current": 160,
+      "difference": 153,
+      "difference_percent": 2185.714285714286
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Observations"
+      ],
+      "legacy": 12,
+      "current": 295,
+      "difference": 283,
+      "difference_percent": 2358.3333333333335
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Street address"
+      ],
+      "legacy": 4,
+      "current": 100,
+      "difference": 96,
+      "difference_percent": 2400.0
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Street only"
+      ],
+      "legacy": 1,
+      "current": 35,
+      "difference": 34,
+      "difference_percent": 3400.0
+    },
+    {
+      "key": [
+        "June 11, 2026",
+        "Valid nonzero coordinates"
+      ],
+      "legacy": 12,
+      "current": 286,
+      "difference": 274,
+      "difference_percent": 2283.3333333333335
+    }
+  ],
+  "files_bytes": {
+    "monthly_comparison.csv": 2382,
+    "part_8.csv": 4700981,
+    "part_9.csv": 4699038,
+    "part_1.csv": 4721647,
+    "part_f.csv": 4728605,
+    "part_0.csv": 4714918,
+    "part_2.csv": 4735081,
+    "part_d.csv": 4686799,
+    "part_e.csv": 4722897,
+    "part_3.csv": 4755576,
+    "part_a.csv": 4742839,
+    "part_7.csv": 4753389,
+    "part_6.csv": 4683595,
+    "part_b.csv": 4725115,
+    "part_4.csv": 4683299,
+    "part_5.csv": 4699642,
+    "part_c.csv": 4715147,
+    "metric_comparison.csv": 1496,
+    "current_crashes_2020_through_2026-06-11.csv": 75466753
+  }
+}
