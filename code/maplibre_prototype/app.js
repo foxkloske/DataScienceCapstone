@@ -1,25 +1,31 @@
 /* All assets are local; analytical tooltip data loads after the map is usable. */
 (async function () {
   const status = document.getElementById('status');
-  // Header disclosure is independent of map initialization and tile requests.
-  const header = document.getElementById('site-header');
-  const aboutButton = document.getElementById('about-button');
-  const aboutMenu = document.getElementById('about-menu');
-  function closeAbout(returnFocus=false) {
-    aboutMenu.hidden=true;aboutButton.setAttribute('aria-expanded','false');
-    if(returnFocus)aboutButton.focus();
+  const corridorInfo=document.querySelector('.corridor-info-button');
+  const legendExplanation=document.getElementById('legend-explanation');
+  if(corridorInfo&&legendExplanation) {
+    const originalExplanation=legendExplanation.textContent;
+    let showingCorridor=false;
+    const showCorridorExplanation=()=>{
+      if(showingCorridor)return;
+      // Reserve the original paragraph height before replacing its text. This
+      // keeps the grid gaps, legend and hover target stationary.
+      legendExplanation.style.height=legendExplanation.getBoundingClientRect().height+'px';
+      showingCorridor=true;
+      legendExplanation.textContent='A corridor represents a NYC highway, tunnel, or bridge. I identified 54 for this project.';
+      legendExplanation.classList.add('is-corridor-explanation');
+    };
+    const restoreExplanation=()=>{
+      showingCorridor=false;
+      legendExplanation.textContent=originalExplanation;
+      legendExplanation.classList.remove('is-corridor-explanation');
+      legendExplanation.style.height='';
+    };
+    corridorInfo.addEventListener('mouseenter',showCorridorExplanation);
+    corridorInfo.addEventListener('mouseleave',restoreExplanation);
+    corridorInfo.addEventListener('focus',showCorridorExplanation);
+    corridorInfo.addEventListener('blur',restoreExplanation);
   }
-  aboutButton.addEventListener('click',()=>{
-    const opening=aboutMenu.hidden;
-    aboutMenu.hidden=!opening;aboutButton.setAttribute('aria-expanded',String(opening));
-  });
-  // Capture outside clicks before the map handles/stops their propagation.
-  document.addEventListener('click',event=>{
-    if(!header.contains(event.target))closeAbout();
-  },true);
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&!aboutMenu.hidden){closeAbout(true);event.preventDefault();}
-  },true);
   const config = await fetch('assets/config.json').then(r => {
     if (!r.ok) throw new Error('Could not load prototype configuration');
     return r.json();
@@ -199,11 +205,22 @@
   canvasContainer.addEventListener('touchend',event=>{
     if(event.touches.length<2){pinchStart=0;pinchTaken=false;}
   },{passive:true});
+  let lastIntersectionRadius, lastIntersectionVisibility;
   function intersectionStyle() {
     const offset=map.getZoom()-minimumZoom;
     const radius=offset>=5-.001?3:offset>=4-.001?2:offset>=3-.001?1:0;
-    map.setLayoutProperty('intersections','visibility',radius?'visible':'none');
-    map.setPaintProperty('intersections','circle-radius',radius);
+    const visibility=radius?'visible':'none';
+    if(visibility==='visible'&&lastIntersectionVisibility!=='visible') {
+      applyFeatureColors(['intersections']); // Warm loaded nodes before exposing them.
+    }
+    if(visibility!==lastIntersectionVisibility) {
+      map.setLayoutProperty('intersections','visibility',visibility);
+      lastIntersectionVisibility=visibility;
+    }
+    if(radius!==lastIntersectionRadius) {
+      map.setPaintProperty('intersections','circle-radius',radius);
+      lastIntersectionRadius=radius;
+    }
   }
   map.on('load', () => {intersectionStyle();status.textContent='Viewport vector tiles · GPU rendering';document.title='NYC Mobility Frictions — ready';});
   map.on('zoom', () => {if(map.getLayer('intersections'))intersectionStyle();});
@@ -239,21 +256,120 @@
   const periodOutput=document.getElementById('selected-period');
   const periodStatus=document.getElementById('period-status');
   const periodControl=document.getElementById('period-control');
+  // RTL reverses native fill; mirror its numeric value to retain calendar order.
+  function sliderYear() {return Number(yearSlider.min)+Number(yearSlider.max)-Number(yearSlider.value);}
   function previewPeriod() {
-    periodOutput.textContent=yearSlider.value+'–2026';
-    yearSlider.setAttribute('aria-valuetext',yearSlider.value+' through 2026');
+    const year=sliderYear();
+    periodOutput.textContent=year+'–2026';
+    yearSlider.setAttribute('aria-valuetext',year+' through 2026');
   }
   yearSlider.addEventListener('input',previewPeriod);
+  // Native left/right keys already follow the RTL visual direction. Preserve
+  // the original calendar meaning for the other standard range commands.
+  yearSlider.addEventListener('keydown',event=>{
+    const current=sliderYear();
+    const next={Home:2020,End:2026,ArrowUp:current+1,ArrowDown:current-1,
+      PageUp:current+1,PageDown:current-1}[event.key];
+    if(next===undefined)return;
+    event.preventDefault();
+    const year=Math.max(2020,Math.min(2026,next));
+    if(year===current)return;
+    yearSlider.value=String(4046-year);
+    yearSlider.dispatchEvent(new Event('input',{bubbles:true}));
+    yearSlider.dispatchEvent(new Event('change',{bubbles:true}));
+  });
   // Native change fires on release/keyboard selection; input only previews.
-  yearSlider.addEventListener('change',()=>selectPeriod(Number(yearSlider.value)));
+  yearSlider.addEventListener('change',()=>selectPeriod(sliderYear()));
   // Cache all three lookup colors per feature for the active period. Switching
   // datasets changes only three paint expressions, never geometry or tiles.
-  let selectedDataset='Crash', colorFrame=0;
+  let selectedDataset='Crash', colorFrame=0, colorTimer=0, colorDirty=true;
+  let citywideTotals, assignmentRateTotals;
+  const countFormatter=new Intl.NumberFormat('en-US');
+  const totalBox=document.querySelector('.summary-count');
+  const summaryInfo=totalBox.querySelector('.summary-info-button');
+  const summaryExplanation=document.getElementById('summary-explanation');
+  const explanationText=document.getElementById('summary-explanation-text');
+  function fitSummaryExplanation() {
+    const style=getComputedStyle(summaryExplanation);
+    const available=summaryExplanation.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+    let size=12;explanationText.style.fontSize=size+'px';
+    while(size>8&&explanationText.getBoundingClientRect().height>available) {
+      size-=.25;explanationText.style.fontSize=size+'px';
+    }
+  }
+  function expandSummary(expanded) {
+    totalBox.classList.toggle('is-expanded',expanded);
+    summaryInfo.setAttribute('aria-expanded',String(expanded));
+    summaryExplanation.setAttribute('aria-hidden',String(!expanded));
+  }
+  summaryInfo.addEventListener('pointerenter',()=>expandSummary(true));
+  summaryInfo.addEventListener('focus',()=>expandSummary(true));
+  summaryInfo.addEventListener('click',()=>expandSummary(true));
+  totalBox.addEventListener('pointerleave',()=>expandSummary(false));
+  totalBox.addEventListener('focusout',event=>{
+    if(!totalBox.contains(event.relatedTarget))expandSummary(false);
+  });
+  summaryInfo.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){expandSummary(false);event.preventDefault();}
+  });
+
+  const summaryMeasure=document.createElement('canvas').getContext('2d');
+  function fitSummaryContents() {
+    const style=getComputedStyle(totalBox);
+    const available=totalBox.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if(available<=0)return;
+    const label=document.getElementById('summary-label');
+    totalBox.style.setProperty('--summary-label-size','12px');
+    const labelScale=Math.max(0,Math.min(1,(available-23)/label.getBoundingClientRect().width));
+    totalBox.style.setProperty('--summary-label-size',12*labelScale+'px');
+    totalBox.style.setProperty('--summary-icon-gap','5px');
+    summaryMeasure.font='400 32px Calibri, "Segoe UI", Arial, sans-serif';
+    const numberWidth=summaryMeasure.measureText(document.getElementById('summary-total').textContent).width;
+    totalBox.style.setProperty('--summary-number-size',32*Math.min(1,available/Math.max(1,numberWidth))+'px');
+    fitSummaryExplanation();
+  }
+  new ResizeObserver(fitSummaryContents).observe(totalBox);
+  document.fonts.ready.then(fitSummaryContents);
+  function updateSummaryCount() {
+    const label={Crash:'crashes',Parking:'violations',Service:'complaints'}[selectedDataset];
+    const assignedLabel=document.createElement('em');assignedLabel.textContent='assigned';
+    document.getElementById('summary-label').replaceChildren('Total ',assignedLabel,' '+label);
+    const value=citywideTotals?.[activeYear]?.[selectedDataset];
+    document.getElementById('summary-total').textContent=value===undefined?'—':countFormatter.format(value);
+    const datasetKey={Crash:'crashes',Parking:'parking',Service:'311'}[selectedDataset];
+    const rate=assignmentRateTotals?.periods[activeYear]?.[datasetKey];
+    const templates={
+      Crash:'Data is sourced from the NYPD’s Motor Vehicle Collisions dataset via NYC Open Data. Of the reported crashes, I was able to geographically assign {percentage}%.',
+      Parking:'Data is sourced from NYC Open Data’s Parking Violations Issued datasets. Of the selected violations, I was able to geographically assign {percentage}%.',
+      Service:'Data is sourced from NYC Open Data’s 311 Service Requests dataset. Of the selected complaints, I was able to geographically assign {percentage}%.'
+    };
+    // Never pair a rate with a different period or a mismatched displayed total.
+    explanationText.textContent=rate&&rate.assigned===value&&rate.observations>0?
+      templates[selectedDataset].replace('{percentage}',(100*rate.assigned/rate.observations).toFixed(1)):'';
+    fitSummaryContents();
+  }
+  fetch('assets/assignment-rate-totals.json').then(response=>{
+    if(!response.ok)throw new Error('Assignment-rate totals could not be loaded');
+    return response.json();
+  }).then(totals=>{assignmentRateTotals=totals;updateSummaryCount();}).catch(error=>console.error(error));
+  // Small precomputed manifest only: never sum geometry pieces/rendered features.
+  fetch('assets/period-lookups-manifest.json').then(response=>{
+    if(!response.ok)throw new Error('Citywide totals could not be loaded');
+    return response.json();
+  }).then(manifest=>{
+    citywideTotals={};
+    for(const [year,period] of Object.entries(manifest.periods)) {
+      citywideTotals[year]={};
+      for(const [dataset,key] of [['Crash','crashes'],['Parking','parking'],['Service','311']]) {
+        citywideTotals[year][dataset]=Object.values(period.datasets[key]).reduce((sum,unit)=>sum+unit.total,0);
+      }
+    }
+    updateSummaryCount();
+  }).catch(error=>{console.error(error);document.getElementById('summary-total').textContent='—';});
+
   function updateDatasetLegend() {
     const name={Crash:'Motor Vehicle Crashes',Parking:'Parking Violations',Service:'311 Complaints'}[selectedDataset];
-    document.getElementById('legend-title').textContent=name+' — count percentile';
     document.querySelector('.legend').setAttribute('aria-label',name+' color legend');
-    document.getElementById('legend-parking-corridors').hidden=selectedDataset!=='Parking';
   }
   updateDatasetLegend();
   const fieldIndices={};
@@ -263,13 +379,21 @@
       ['coalesce',['feature-state',selectedDataset+'Color'],'#999999'],'#999999'];
     map.setPaintProperty('streets','line-color',expression);
     map.setPaintProperty('corridors','line-color',selectedDataset==='Parking'?'#999999':expression);
-    map.setPaintProperty('intersections','circle-color',expression);
+    map.setPaintProperty('intersections','circle-color',['case',
+      ['==',['feature-state','AnalyticalPeriod'],String(activeYear)],
+      ['coalesce',['feature-state',selectedDataset+'Color'],'rgba(0,0,0,0)'],'rgba(0,0,0,0)']);
   }
   function populateFeatureColors() {
     colorFrame=0;
     if(!lookupTables||!mapReady)return;
+    clearTimeout(colorTimer);colorTimer=0;colorDirty=false;
+    const layers=lastIntersectionVisibility==='visible'?['roadways','intersections']:['roadways'];
+    return applyFeatureColors(layers);
+  }
+  function applyFeatureColors(sourceLayers) {
+    if(!lookupTables||!mapReady)return 0;
     let updated=0;
-    for(const sourceLayer of ['roadways','intersections']) {
+    for(const sourceLayer of sourceLayers) {
       const seen=new Set(); // A feature may occur in several loaded tile fragments.
       for(const feature of map.querySourceFeatures('nyc',{sourceLayer})) {
         const id=feature.id;
@@ -299,23 +423,35 @@
     }
     return updated;
   }
-  function scheduleFeatureColors() {
-    if(lookupTables&&mapReady&&!colorFrame)colorFrame=requestAnimationFrame(populateFeatureColors);
+  function scheduleFeatureColors(dirty=false) {
+    if(dirty===true)colorDirty=true;
+    if(!colorDirty||!lookupTables||!mapReady)return;
+    // Tile arrivals, moveend and idle share one trailing check. Wait for a
+    // settled loaded view; never repeatedly enumerate features during animation.
+    clearTimeout(colorTimer);
+    colorTimer=setTimeout(()=>{
+      colorTimer=0;
+      if(!colorDirty||map.isMoving()||!map.isSourceLoaded('nyc'))return;
+      if(!colorFrame)colorFrame=requestAnimationFrame(populateFeatureColors);
+    },80);
   }
   map.on('sourcedata',event=>{
     // This MapLibre version omits sourceDataType on ordinary tile-load events.
-    if(event.sourceId==='nyc')scheduleFeatureColors();
+    if(event.sourceId==='nyc') {
+      if(lastIntersectionVisibility==='visible')applyFeatureColors(['intersections']);
+      scheduleFeatureColors(true);
+    }
   });
-  // Cached tiles can become queryable without a source content event. Check
-  // loaded tiles after navigation and once settled, never on every move/render.
-  // Matching native state is skipped, so these passes do not recolor old units.
-  map.on('moveend',scheduleFeatureColors);
-  map.on('idle',scheduleFeatureColors);
+  // A navigation-end check also covers cached tiles that emit no load event,
+  // and verifies native state rather than trusting a persistent ID cache.
+  map.on('moveend',()=>scheduleFeatureColors(true));
+  // State writes can cause another idle event; it must not start a fresh scan.
+  map.on('idle',()=>scheduleFeatureColors());
   map.once('load',()=>{applyDatasetColors();loadLookups();scheduleFeatureColors();});
   document.querySelectorAll('input[name="map-dataset"]').forEach(input=>{
     input.addEventListener('change',()=>{
       if(!input.checked)return;
-      selectedDataset=input.value;updateDatasetLegend();applyDatasetColors();
+      selectedDataset=input.value;updateDatasetLegend();applyDatasetColors();updateSummaryCount();
       loadLookups();
       scheduleFeatureColors();
     });
@@ -426,7 +562,7 @@
     const request=++periodRequest,started=performance.now();
     const cached=periodCache.has(year);
     periodControl.dataset.selectedYear=String(year);
-    periodStatus.textContent='Loading '+year+'–2026…'+(activeYear!==null?' Displaying '+activeYear+'–2026.':'');
+    periodStatus.textContent='';
     periodControl.setAttribute('aria-busy','true');
     if(!cached) {
       const download=fetch('assets/tooltip-lookups-'+year+'-2026.json.gz').then(response=>{
@@ -447,7 +583,7 @@
       for(const key of Object.keys(fieldIndices))delete fieldIndices[key];
       const recolorStart=performance.now();
       const featuresUpdated=populateFeatureColors()||0;
-      applyDatasetColors();
+      applyDatasetColors();updateSummaryCount();
       const recolorMs=performance.now()-recolorStart;
       // State and lookup commit in one JS turn, before the next map paint.
       // Tiles loaded later must match this version before a color is displayed.

@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>NYC Mobility Frictions — MapLibre prototype</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 <script src="vendor/maplibre-gl.js" defer></script>
 <script src="vendor/pmtiles.js" defer></script>
+<script src="header.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <header class="site-header" id="site-header">
+  <h1 class="site-title"><span class="wordmark-mobility">mobility</span><span class="wordmark-map">map</span><span class="wordmark-nyc">NYC</span></h1>
   <button class="about-button" id="about-button" type="button" aria-expanded="false" aria-controls="about-menu">
     <span>ABOUT</span>
     <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
   <nav class="about-menu" id="about-menu" aria-label="About" hidden>
     <ul>
+      <li><a href="about-creator.html">About the creator</a></li>
       <li><a href="presentation.html">Presentation</a></li>
       <li><a href="paper.html">Paper</a></li>
-      <li><a href="about-creator.html">About the creator</a></li>
     </ul>
   </nav>
 </header>
@@ -29,29 +31,48 @@
 <main id="map" aria-label="Interactive NYC mobility friction map"></main>
 <aside class="dashboard-panel" aria-label="Map dashboard">
 <fieldset class="dataset-control">
-  <legend>Color map by</legend>
+  <legend class="visually-hidden">Color map by</legend>
   <label><input type="radio" name="map-dataset" value="Crash" checked> Motor Vehicle Crashes</label>
   <label><input type="radio" name="map-dataset" value="Parking"> Parking Violations</label>
   <label><input type="radio" name="map-dataset" value="Service"> 311 Complaints</label>
 </fieldset>
 <div class="period-control" id="period-control">
-  <label for="start-year">Period: <output id="selected-period" for="start-year">2020–2026</output></label>
-  <input id="start-year" type="range" min="2020" max="2026" step="1" value="2020" list="start-year-ticks" aria-label="Starting year" aria-valuetext="2020 through 2026">
+  <label for="start-year">Years Included: <output id="selected-period" for="start-year">2020–2026</output></label>
+  <input id="start-year" type="range" min="2020" max="2026" step="1" value="2026" dir="rtl" list="start-year-ticks" aria-label="Starting year" aria-valuetext="2020 through 2026">
   <datalist id="start-year-ticks"><option value="2020"></option><option value="2021"></option><option value="2022"></option><option value="2023"></option><option value="2024"></option><option value="2025"></option><option value="2026"></option></datalist>
   <div class="period-endpoints" aria-hidden="true"><span>2020</span><span>2026</span></div>
   <div id="period-status" class="period-status" role="status" aria-live="polite"></div>
 </div>
 <section class="legend" aria-label="Motor Vehicle Crashes color legend">
-<b id="legend-title">Motor Vehicle Crashes — count percentile</b><br>
-<span style="color:#e51f1f">■</span> 75–100th percentile<br>
-<span style="color:#f2a134">■</span> 50–&lt;75th percentile<br>
-<span style="color:#f7e379">■</span> 25–&lt;50th percentile<br>
-<span style="color:#bbdb44">■</span> 0–&lt;25th percentile<br>
-<span style="color:#44ce1b">■</span> Zero recorded observations (not ranked)<br>
-<span id="legend-parking-corridors" hidden><span style="color:#999999">■</span> Not measured (corridors)<br></span>
-<span style="color:#999999">■</span> Missing geographic ID<br>
-<small>Percentiles are calculated separately by geographic unit type, excluding zero-count units. Colors show counts, not exposure-adjusted risk.<br>Hover over a feature to inspect its analytical counts.</small>
+<div class="legend-items">
+<div class="legend-entry"><span class="legend-swatch" style="background:#e51f1f" aria-hidden="true"></span><span>75–100th percentile</span></div>
+<div class="legend-entry"><span class="legend-swatch" style="background:#f2a134" aria-hidden="true"></span><span>50–&lt;75th percentile</span></div>
+<div class="legend-entry"><span class="legend-swatch" style="background:#f7e379" aria-hidden="true"></span><span>25–&lt;50th percentile</span></div>
+<div class="legend-entry"><span class="legend-swatch" style="background:#bbdb44" aria-hidden="true"></span><span>0–&lt;25th percentile</span></div>
+<div class="legend-entry"><span class="legend-swatch" style="background:#44ce1b" aria-hidden="true"></span><span>Zero recorded observations</span></div>
+<div class="legend-entry"><span class="legend-swatch" style="background:#999999" aria-hidden="true"></span><span>Not measured</span></div>
+</div>
+<hr class="legend-divider">
+<div class="legend-details">
+<section class="observation-units" aria-labelledby="observation-units-title">
+  <h2 id="observation-units-title">Units of observation</h2>
+  <div class="legend-entry"><svg class="unit-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10H18" stroke="#000435" stroke-width="1.3" stroke-linecap="round"/></svg><span>Street segments</span></div>
+  <div class="legend-entry"><svg class="unit-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="#000435"/></svg><span>Intersections</span></div>
+  <div class="legend-entry"><svg class="unit-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10H18" stroke="#000435" stroke-width="3" stroke-linecap="round"/></svg><span class="corridor-unit-label">Corridors<button type="button" class="corridor-info-button" aria-label="About corridors" aria-describedby="legend-explanation"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"/><circle cx="7" cy="4" r="0.6" fill="currentColor"/><path d="M7 6.2v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></button></span></div>
 </section>
+<small id="legend-explanation">Percentiles are calculated independently for each of these three types, excluding zero-count units. Zoom in to see intersections.</small>
+</div>
+</section>
+</aside>
+<aside class="summary-count" aria-label="Citywide assigned observations" aria-live="polite" aria-atomic="true">
+  <div id="summary-total" class="summary-total">—</div>
+  <div class="summary-description"><span class="summary-description-content">
+    <span id="summary-label">Total <em>assigned</em> crashes</span>
+    <span class="summary-info">
+      <button type="button" class="summary-info-button" aria-label="About this total" aria-controls="summary-explanation" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"/><circle cx="7" cy="4" r="0.6" fill="currentColor"/><path d="M7 6.2v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></button>
+    </span>
+  </span></div>
+  <div id="summary-explanation" class="summary-explanation" aria-hidden="true"><p id="summary-explanation-text"></p></div>
 </aside>
 <noscript>JavaScript and WebGL are required to view this prototype.</noscript>
 </body>

@@ -3,12 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Presentation | NYC Mobility Frictions</title>
 <link rel="stylesheet" href="style.css">
+<script src="header.js" defer></script>
 </head>
 <body class="placeholder-page">
-<header class="site-header"><a class="back-link" href="index.html">Back to the map</a></header>
+<header class="site-header" id="site-header">
+  <h1 class="site-title"><a class="site-title-link" href="index.html"><span class="wordmark-mobility">mobility</span><span class="wordmark-map">map</span><span class="wordmark-nyc">NYC</span></a></h1>
+  <button class="about-button" id="about-button" type="button" aria-expanded="false" aria-controls="about-menu">
+    <span>ABOUT</span>
+    <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <nav class="about-menu" id="about-menu" aria-label="About" hidden>
+    <ul>
+      <li><a href="about-creator.html">About the creator</a></li>
+      <li><a href="presentation.html">Presentation</a></li>
+      <li><a href="paper.html">Paper</a></li>
+    </ul>
+  </nav>
+</header>
 <main class="placeholder-main"><h1>Presentation</h1><p>Content will be added here.</p></main>
 </body>
 </html>
