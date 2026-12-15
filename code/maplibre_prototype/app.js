@@ -222,7 +222,7 @@
       lastIntersectionRadius=radius;
     }
   }
-  map.on('load', () => {intersectionStyle();status.textContent='Viewport vector tiles · GPU rendering';document.title='NYC Mobility Frictions — ready';});
+  map.on('load', () => {intersectionStyle();status.textContent='Viewport vector tiles · GPU rendering';document.title='mobilitymapNYC';});
   map.on('zoom', () => {if(map.getLayer('intersections'))intersectionStyle();});
   map.on('error', event => {console.error(event.error);status.textContent='Map error: '+(event.error?.message||'see browser console');document.title='Map error — '+(event.error?.message||'unknown');});
   // One shared hover popup; each period lookup is fetched once AFTER
