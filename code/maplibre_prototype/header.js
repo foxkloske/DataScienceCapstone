@@ -45,10 +45,6 @@
       const lineRatio=parseFloat(getComputedStyle(siteTitle).lineHeight)/currentSize;
       const size=Math.max(1,Math.min(currentSize*width/renderedWidth,header.clientHeight/lineRatio));
       siteTitle.style.fontSize=size+'px';
-      // The creator photo column follows the fitted wordmark, not its initial size.
-      for(const column of document.querySelectorAll('.creator-photos')) {
-        column.style.width=siteTitle.getBoundingClientRect().width+'px';
-      }
     };
     const titleObserver=new ResizeObserver(fitTitle);
     for(const element of [header,dashboardBox,summaryBox,aboutButton])if(element)titleObserver.observe(element);

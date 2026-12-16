@@ -79,3 +79,7 @@ client_secret*.json
 *~
 *.swp
 *.swo
+
+# Static deployment package and Vercel machine-local project metadata
+/code/vercel_deploy/
+.vercel/

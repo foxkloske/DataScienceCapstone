@@ -79,3 +79,54 @@ All periods end in calendar 2026: 2019 and 2027 parking records are excluded. Fi
 ### Summary-box assignment rates
 
 `build_assignment_rates.py` precomputes `assets/assignment-rate-totals.json`. It reuses calendar-year crash observation summaries; where calendar-year denominators were not previously saved, it scans only saved parking/311 audit dates (and parking summons IDs for the existing duplicate decision). It never performs geographic matching. Denominators include assigned and unassigned selected observations within the period, excluding dates outside 2020–2026 and duplicate parking copies. The frontend checks numerator agreement with the displayed citywide count and formats the percentage to one decimal place. Run this small generator after changing annual inputs or period lookups; it does not rebuild lookups or tiles.
+
+### Prepare a static Vercel package
+
+From the repository root, run:
+
+```sh
+python3 code/maplibre_prototype/prepare_deployment.py
+```
+
+This copies exactly 32 runtime files, five vendor licenses, and `vercel.json`
+into the Git-ignored `code/vercel_deploy/` directory, preserving relative paths.
+Copies are checked with SHA-256; unexpected files stop preparation rather than
+being deleted or silently uploaded. Existing `.vercel/` project metadata is
+preserved. Re-run after frontend or generated lookup changes. No builds,
+downloads, geographic assignments, or dependency installation occur.
+
+The deployment root must be `code/vercel_deploy/`, not the repository root.
+The configuration selects Other/static hosting, an empty build/install command,
+and the current directory as output. No Python server is uploaded or needed.
+All source datasets, scripts, unused photos, and superseded assets stay outside
+this package. Local development continues to use `serve.py` unchanged.
+
+The gzip lookup routes declare `Content-Encoding: gzip` and JSON content type,
+so the browser can continue using `response.json()`. PMTiles is served as binary
+with `no-transform`; its internal compressed tiles must not be HTTP-compressed
+as a whole. No catch-all rewrites or simulated byte-range headers are added.
+
+Before release, verify on the actual Vercel preview that a small PMTiles Range
+request returns 206 with the correct Content-Range and partial body, and that
+all seven gzip lookups decode successfully with their declared headers. CDN
+header handling is not validated by preparing local files. If Vercel overrides
+the gzip header, resolve that before release; do not silently ship broken JSON
+handling. Same-origin hosting needs no cross-origin CORS configuration.
+
+Vercel CLI deployment can upload this local package without tracking generated
+assets in Git. CLI installation, account/project setup and deployment remain
+separate manual steps. No CLI installation or deployment is performed here.
+
+### Presentation slideshow
+
+`presentation.html` renders `assets/FTKpresentation.pdf` on demand using locally
+vendored PDF.js 6.5.438 (npm `pdfjs-dist` release; Apache-2.0 license in
+`vendor/pdfjs/LICENSE`). Its worker and renderer modules are served locally.
+`presentation.js` and `presentation.css` provide responsive, high-DPI slides,
+previous/next buttons, keyboard arrows and fullscreen beside the slide counter.
+Original PDF pages 9 and 10 are omitted from the viewer (15 visible slides in
+the current PDF); the PDF itself is preserved. Open/download links are omitted.
+The page count is derived from the PDF after applying the page exclusions.
+No map code is loaded. Use the existing `serve.py` command to preview.
+The preparation script includes these assets; run it to refresh the static
+package before a future deployment. No server-side PDF processing is required.

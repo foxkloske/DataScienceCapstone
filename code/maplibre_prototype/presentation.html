@@ -17,6 +17,8 @@
 <meta name="twitter:description" content="Where is it difficult to move through New York City, and why?">
 <link rel="stylesheet" href="style.css">
 <script src="header.js" defer></script>
+<link rel="stylesheet" href="presentation.css">
+<script type="module" src="presentation.js"></script>
 </head>
 <body class="placeholder-page">
 <header class="site-header" id="site-header">
@@ -29,10 +31,22 @@
     <ul>
       <li><a href="about-creator.html">About the creator</a></li>
       <li><a href="presentation.html">Presentation</a></li>
-      <li><a href="paper.html">Paper</a></li>
     </ul>
   </nav>
 </header>
-<main class="placeholder-main"><h1>Presentation</h1><p>Content will be added here.</p></main>
+<main class="presentation-viewer" id="presentation-viewer" aria-label="Capstone presentation" aria-busy="true">
+  <div class="slide-stage" id="slide-stage"></div>
+  <p class="slide-status" id="slide-status" role="status">Loading presentation…</p>
+  <div class="slide-toolbar">
+    <div class="slide-navigation" aria-label="Slide navigation">
+      <button class="slide-control" id="slide-previous" type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+      <output id="slide-counter" aria-live="polite" aria-atomic="true">— / —</output>
+      <button class="slide-control" id="slide-next" type="button" aria-label="Next slide" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+
+      <button class="slide-control" id="slide-fullscreen" type="button" aria-label="Enter fullscreen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+    </div>
+  </div>
+  <noscript>JavaScript is required for the slideshow.</noscript>
+</main>
 </body>
 </html>
